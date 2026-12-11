@@ -1,10 +1,13 @@
 ---
-// ABOUTME: The guides page: every guide from site/data/guides.ts with what it covers, each a link to its own page.
-// ABOUTME: A guide shows the ways that need nothing new before it shows the job in Pace.
+// ABOUTME: The guides page: every guide from site/data/guides.ts as a card with the first command the guide
+// ABOUTME: teaches and what it covers, each a link to its own page.
 import Closing from '../../components/Closing.astro';
-import { guides } from '../../data/guides';
+import { type Guide, guides } from '../../data/guides';
 import Base from '../../layouts/Base.astro';
 import '../../styles/search.css';
+
+/** The first command a guide teaches, shown on its card. */
+const firstCommand = (guide: Guide) => guide.already.find((way) => way.code)?.code;
 ---
 <Base activeNav="guides">
   <article class="sp-page">
@@ -13,10 +16,14 @@ import '../../styles/search.css';
       <p class="sp-lede">How to do a job with the tools you already have, following each maker's own documentation, and then how the same job looks with a Pace plugin.</p>
     </header>
     <section class="sp-section">
-      <ul class="sp-rows" id="all">
+      <ul class="sp-cards" id="all">
         {guides.map((guide) => (
-          <li>
-            <a class="sp-row-card" href={guide.path}>
+          <li class="sp-guide">
+            <div class="sp-term">
+              <div class="sp-term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <code>{firstCommand(guide)}</code>
+            </div>
+            <a class="sp-guide-card" href={guide.path}>
               <strong>{guide.heading}</strong>
               <span>{guide.description}</span>
             </a>

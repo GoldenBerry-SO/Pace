@@ -1,12 +1,17 @@
 ---
 // ABOUTME: The way out of a page that answers a search: what Pace is and costs in one line, the install guide
-// ABOUTME: and the catalog. The buying facts sit where the reader decides.
+// ABOUTME: and the catalog, on the dark slab the home page closes with. The buying facts sit where the reader decides.
+import Mark from './Mark.astro';
 ---
-<aside class="sp-closing" aria-label="Get Pace">
-  <h2>Pace is free and open source</h2>
-  <p>Apache 2.0. It installs into Claude Code and Cowork, one plugin per role, with no account to create.</p>
-  <div class="sp-closing-row">
-    <a class="sp-btn sp-btn-primary" href="/docs/install/">Install Pace</a>
-    <a class="sp-btn" href="/plugins/">Browse the plugins</a>
+<aside class="sp-closing" aria-label="Get Pace" data-theme="dark">
+  <div class="sp-closing-glow" aria-hidden="true"></div>
+  <div class="sp-closing-inner">
+    <div class="sp-closing-mark"><Mark /></div>
+    <h2>Pace is free and open source</h2>
+    <p>Apache 2.0. It installs into Claude Code and Cowork, one plugin per role, with no account to create.</p>
+    <div class="sp-closing-row">
+      <a class="sp-btn sp-btn-primary" href="/docs/install/">Install Pace</a>
+      <a class="sp-btn" href="/plugins/">Browse the plugins</a>
+    </div>
   </div>
 </aside>

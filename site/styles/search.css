@@ -69,6 +69,12 @@
   flex-direction: column;
   gap: 8px;
 }
+.sp-section > .sp-list {
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 44px;
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+}
 .sp-list li::marker {
   color: var(--color-forest);
 }
@@ -124,10 +130,13 @@
   word-break: normal;
 }
 
-/* A way that needs nothing new: its title, its steps, the maker's page it follows. */
+/* A way that needs nothing new: its title, its steps, the maker's page it follows, on a card of its own. */
 .sp-way {
-  padding: var(--spacing-md) 0 var(--spacing-sm);
-  border-top: 1px solid var(--color-mist);
+  padding: var(--spacing-md) var(--spacing-md) 6px;
+  margin-bottom: var(--spacing-sm);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
 }
 .sp-way h3 {
   font-size: var(--fs-md);
@@ -150,9 +159,36 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  margin-top: 6px;
   font-size: var(--fs-sm);
 }
+
+/* The same job in Pace: one tinted panel holding the introduction, the film and the numbered steps. */
+.sp-ours {
+  padding: var(--spacing-lg);
+  background: var(--color-forest-dim);
+  border: 1px solid var(--color-forest-soft);
+  border-radius: 14px;
+}
+.sp-ours .sp-steps > li {
+  border-top-color: var(--color-forest-soft);
+}
+.sp-ours .sp-more {
+  margin-top: 4px;
+}
+/* The rabbit beside a heading that speaks for Pace. */
+.sp-page .mark {
+  display: inline-block;
+  width: 1.5em;
+  height: auto;
+  margin-right: 0.45em;
+  vertical-align: -0.08em;
+  color: var(--color-forest);
+}
 .sp-film {
+  margin: 0 0 var(--spacing-xl);
+}
+.sp-ours .sp-film {
   margin: var(--spacing-md) 0 var(--spacing-sm);
 }
 .sp-note {
@@ -164,15 +200,17 @@
   color: var(--color-charcoal);
 }
 
-/* Questions with their answers open. */
+/* Questions with their answers open, each on a card. */
 .sp-questions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-sm);
 }
 .sp-question {
-  padding: var(--spacing-md) 0;
-  border-top: 1px solid var(--color-mist);
+  padding: var(--spacing-md);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
   scroll-margin-top: 96px;
 }
 .sp-question h3 {
@@ -186,6 +224,35 @@
 .sp-question p {
   font-size: var(--fs-sm);
   line-height: 1.6;
+}
+/* The questions page: the topic stays beside its questions, which share one card as rows. */
+.sp-topic {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+.sp-topic > h2 {
+  position: sticky;
+  top: 112px;
+  font-size: var(--fs-lg);
+  margin-bottom: 0;
+}
+.sp-topic .sp-questions {
+  display: block;
+  padding: 0 var(--spacing-md);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+}
+.sp-topic .sp-question {
+  padding: var(--spacing-md) 0 var(--spacing-sm);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.sp-topic .sp-question + .sp-question {
+  border-top: 1px solid var(--color-mist);
 }
 .sp-more {
   display: inline-flex;
@@ -211,6 +278,45 @@
   min-height: 44px;
   font-size: var(--fs-sm);
 }
+/* Where to go next: each page a tile, in the shape of the home page's install links. */
+.sp-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sp-links .sp-next-card {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: 52px;
+  padding: 8px 16px;
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-ink);
+  transition: border-color var(--duration-base) var(--ease-out-quart);
+}
+.sp-next-card::after {
+  content: '\2192';
+  color: var(--color-forest);
+}
+.sp-next-card:hover {
+  border-color: var(--color-forest);
+}
+/* A link kept 44px tall for a finger carries its underline on the words, where a border would sit at the
+   bottom of the box. The id outranks the site's default link rule. */
+#main :is(.sp-source, .sp-more, .sp-crumbs a, .sp-links a:not(.sp-next-card)) {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--color-forest-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+#main :is(.sp-source, .sp-more, .sp-crumbs a, .sp-links a:not(.sp-next-card)):hover {
+  text-decoration-color: var(--color-forest);
+}
 .sp-sources h2 {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -221,40 +327,55 @@
   margin-bottom: 2px;
 }
 
-/* The comparison table. */
+/* The comparison table, framed as one card. Pace's column carries a tint from head to foot. */
 .sp-compare {
   width: 100%;
-  border-collapse: collapse;
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+  border-spacing: 0;
+  background: var(--color-paper-elev);
+  overflow: hidden;
   text-align: left;
   font-size: var(--fs-sm);
   line-height: 1.5;
 }
 .sp-compare :is(th, td) {
-  padding: 13px 16px 13px 0;
+  padding: 14px 20px;
   border-top: 1px solid var(--color-mist);
   vertical-align: top;
 }
 .sp-compare thead th {
   border-top: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ash);
+  padding-block: 18px;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.sp-compare thead th:last-child {
+  color: var(--color-charcoal);
 }
 .sp-compare tbody th {
-  width: 26%;
+  width: 24%;
   font-weight: 600;
   color: var(--color-ink);
 }
 .sp-compare td {
-  width: 37%;
+  width: 38%;
   color: var(--color-charcoal);
   overflow-wrap: anywhere;
 }
-.sp-compare td:first-of-type {
+.sp-compare :is(td:first-of-type, thead th:nth-child(2)) {
+  background: var(--color-forest-dim);
   color: var(--color-ink);
+}
+.sp-pace {
+  display: inline-flex;
+  align-items: center;
+}
+.sp-compare + .sp-note,
+.sp-versus + .sp-note {
+  margin-top: var(--spacing-sm);
 }
 .sp-sr {
   position: absolute;
@@ -264,10 +385,22 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The verdict: when the other one is the better choice and when Pace is, as two panels of one height. */
 .sp-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
+}
+.sp-verdict {
+  padding: var(--spacing-md);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+}
+.sp-verdict-ours {
+  background: var(--color-forest-dim);
+  border-color: var(--color-forest-soft);
 }
 .sp-two h2 {
   font-size: var(--fs-lg);
@@ -276,79 +409,247 @@
   margin-bottom: var(--spacing-sm);
 }
 
-/* Hub rows: every guide, every comparison. */
-.sp-rows {
-  list-style: none;
+/* Every alternative at once: the table's rows drawn as cards, Pace across the top and one card per alternative
+   under it. The column names stay in the table head for a screen reader and label each fact on its card. */
+.sp-versus,
+.sp-versus tbody {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.sp-versus thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sp-versus tbody {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+.sp-versus tr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--spacing-md);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+  transition: border-color var(--duration-base) var(--ease-out-quart), transform var(--duration-base) var(--ease-out-quart);
+}
+.sp-versus tr:not([data-alternative='pace']):hover {
+  border-color: var(--color-forest);
+  transform: translateY(-2px);
+}
+.sp-versus tr[data-alternative='pace'] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  background: var(--color-forest-dim);
+  border-color: var(--color-forest-soft);
+}
+.sp-versus :is(th, td) {
+  display: block;
   padding: 0;
 }
-.sp-rows li {
-  max-width: none;
-  border-top: 1px solid var(--color-mist);
-}
-.sp-row-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px var(--spacing-md);
-  align-items: baseline;
-  padding: var(--spacing-md) 0;
+.sp-versus th {
+  padding-right: var(--spacing-md);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--color-ink);
 }
-.sp-row-card strong {
+.sp-versus td {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--color-charcoal);
+  overflow-wrap: anywhere;
+}
+.sp-versus td::before {
+  content: attr(data-name);
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+.sp-versus tr:not([data-alternative='pace'])::after {
+  content: '\2192';
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  font-family: var(--font-mono);
+  color: var(--color-forest);
+}
+.sp-versus-card {
+  color: var(--color-ink);
+}
+/* The name is the link; it answers a tap anywhere on its card. */
+.sp-versus-card::after,
+.sp-guide-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+/* Hub cards: every guide, with the first command it teaches in a small terminal. */
+.sp-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+.sp-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: none;
+  padding: var(--spacing-sm);
+  background: var(--color-paper-elev);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+  transition: border-color var(--duration-base) var(--ease-out-quart), transform var(--duration-base) var(--ease-out-quart);
+}
+.sp-guide:hover {
+  border-color: var(--color-forest);
+  transform: translateY(-2px);
+}
+.sp-guide::after {
+  content: '\2192';
+  margin: auto 8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-mist);
+  font-family: var(--font-mono);
+  line-height: 1.4;
+  color: var(--color-forest);
+}
+.sp-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+  color: var(--color-ink);
+}
+.sp-guide-card strong {
   font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
-.sp-row-card span {
-  grid-column: 1;
+.sp-guide-card span {
   font-size: var(--fs-sm);
   color: var(--color-charcoal);
   line-height: 1.55;
-  max-width: 68ch;
 }
-.sp-row-card::after {
-  content: '\2192';
-  grid-row: 1;
-  grid-column: 2;
-  font-family: var(--font-mono);
-  color: var(--color-forest);
-  transition: transform var(--duration-base) var(--ease-out-quart);
+.sp-term {
+  border-radius: 8px;
+  background: oklch(18% 0.015 150);
+  overflow: hidden;
 }
-.sp-row-card:hover::after {
-  transform: translateX(4px);
+.sp-term-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  background: oklch(22% 0.015 150);
+}
+.sp-term-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: oklch(40% 0.015 150);
+}
+.sp-page .sp-term code {
+  display: block;
+  min-height: calc(3 * 1.55em + 28px);
+  padding: 14px;
+  border: 0;
+  background: none;
+  color: oklch(92% 0.005 150);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-/* The way out of every search page: install, or read the catalog. */
+/* The way out of every search page: install, or read the catalog, on the dark slab the home page closes with. */
 .sp-closing {
-  margin-top: var(--spacing-xl);
-  padding: var(--spacing-lg);
-  border: 1px solid var(--color-mist);
-  border-radius: 10px;
-  background: var(--color-paper-elev);
+  position: relative;
+  margin-top: var(--spacing-2xl);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  border-radius: 20px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+.sp-closing-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 80%;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 35% at 75% 50%, oklch(48% 0.10 32 / 0.45) 0%, transparent 75%),
+    radial-gradient(40% 30% at 22% 55%, oklch(40% 0.08 145 / 0.5) 0%, transparent 78%);
+  filter: blur(60px);
+}
+.sp-closing-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.sp-closing-mark {
+  width: 72px;
+  margin-bottom: 6px;
+  color: var(--color-ink);
+}
+.sp-closing .sp-closing-mark .mark {
+  display: block;
+  width: 100%;
+  margin: 0;
+  color: inherit;
 }
 .sp-closing h2 {
-  font-size: var(--fs-lg);
-  letter-spacing: -0.02em;
-  margin-bottom: 6px;
+  font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .sp-closing p {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
+  line-height: 1.6;
   color: var(--color-charcoal);
-  max-width: 60ch;
+  max-width: 46ch;
+  text-wrap: pretty;
 }
 .sp-closing-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  margin-top: var(--spacing-md);
+  margin-top: 10px;
 }
 .sp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 22px;
   border: 1px solid var(--color-ink);
   border-radius: 2px;
   font-family: var(--font-mono);
@@ -381,13 +682,40 @@
   color: var(--color-ink);
 }
 
+@media (max-width: 900px) {
+  .sp-versus tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-versus tr[data-alternative='pace'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 720px) {
   .sp-page {
     padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
   }
-  .sp-questions,
-  .sp-two {
-    grid-template-columns: 1fr;
+  .sp-two,
+  .sp-cards,
+  .sp-next,
+  .sp-topic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sp-topic {
+    gap: var(--spacing-sm);
+  }
+  .sp-topic > h2 {
+    position: static;
+  }
+  .sp-ours {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+  .sp-way {
+    padding-inline: var(--spacing-sm);
+  }
+  .sp-closing {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-xl) var(--spacing-md);
+    border-radius: 14px;
   }
   /* Each feature becomes a block, with the two names under it. */
   .sp-compare thead {
@@ -402,8 +730,17 @@
     width: auto;
   }
   .sp-compare tbody tr {
-    padding: 14px 0;
+    padding: 14px var(--spacing-sm);
     border-top: 1px solid var(--color-mist);
+  }
+  .sp-compare tbody tr:first-child {
+    border-top: 0;
+  }
+  .sp-compare tbody td:first-of-type {
+    background: none;
+  }
+  .sp-compare td:first-of-type::before {
+    color: var(--color-forest);
   }
   .sp-compare tbody :is(th, td) {
     width: auto;
@@ -421,5 +758,10 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-ash);
+  }
+}
+@media (max-width: 560px) {
+  .sp-versus tbody {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

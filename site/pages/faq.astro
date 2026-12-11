@@ -14,7 +14,7 @@ import '../styles/search.css';
       <p class="sp-lede">What Pace is, what it costs, where it runs and what happens to your data. For setup problems, the <a href="/docs/install/">install guide</a> goes step by step.</p>
     </header>
     {topics.map((topic) => (
-      <section class="sp-section" id={`topic-${topic.id}`}>
+      <section class="sp-section sp-topic" id={`topic-${topic.id}`}>
         <h2>{topic.title}</h2>
         <Questions questions={topic.questions} />
       </section>
