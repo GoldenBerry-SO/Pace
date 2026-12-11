@@ -399,6 +399,29 @@ test('the guides page and the comparison page lead to every one of theirs', asyn
   }
 });
 
+test('a hub card opens its page from anywhere on the card, the arrow included', async ({ page }) => {
+  // The arrow is drawn on the card, apart from the link's words; a click on it has to reach the link.
+  const first = alternatives[0]!;
+  await page.goto('/compare/');
+  const card = (await page.locator(`main #all tr[data-alternative="${first.id}"]`).boundingBox())!;
+  await page.mouse.click(card.x + card.width - 30, card.y + 34);
+  await expect(page).toHaveURL(new RegExp(`${first.path}$`));
+  await page.goto('/compare/');
+  // On a fact under the name, well inside the first screen.
+  await page.mouse.click(card.x + card.width / 2, card.y + 120);
+  await expect(page).toHaveURL(new RegExp(`${first.path}$`));
+
+  const guide = guides[0]!;
+  await page.goto('/guides/');
+  const tile = (await page.locator('main #all > li').first().boundingBox())!;
+  // The arrow sits at the foot of the card, the terminal at its head.
+  await page.mouse.click(tile.x + 30, tile.y + tile.height - 24);
+  await expect(page).toHaveURL(new RegExp(`${guide.path}$`));
+  await page.goto('/guides/');
+  await page.mouse.click(tile.x + tile.width / 2, tile.y + 40);
+  await expect(page).toHaveURL(new RegExp(`${guide.path}$`));
+});
+
 test('no two pages that answer a search share a sentence', async () => {
   // Pages that repeat each other read as copies to a search engine; each has to say something of its own.
   const sentences = new Map<string, string>();

@@ -487,6 +487,8 @@
   right: var(--spacing-md);
   font-family: var(--font-mono);
   color: var(--color-forest);
+  /* Drawn after the link's overlay, so it would take the click meant for the card. */
+  pointer-events: none;
 }
 .sp-versus-card {
   color: var(--color-ink);
