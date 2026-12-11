@@ -1,0 +1,92 @@
+---
+// ABOUTME: The stacked pull request film: /engineering:implement takes epic #42, and its three sub-issues become
+// ABOUTME: three pull requests, each opened on the one before. Follows plugins/engineering/skills/implement/SKILL.md.
+import Film from './Film.astro';
+---
+<Film name="stack" title="an epic becoming a stack of pull requests" length={6600} wide={[680, 232]} compact={[340, 408]}
+  label="The command /engineering:implement 42 is typed. The epic CSV export for orders has three sub-issues. One after another they are ticked off as three stacked pull requests appear: the first opened on main, the second on the first, the third on the second.">
+  <div class="f-term st-term">
+    <div class="f-term-body">
+      <div class="f-line"><b>&gt;</b><span class="f-type" data-f="run"><span data-text>/engineering:implement 42</span><span class="f-prop" data-cover></span><span class="f-prop" data-caret></span></span></div>
+    </div>
+  </div>
+  <div class="f-card st-epic">
+    <span class="f-label">Epic #42</span>
+    <b>CSV export for orders</b>
+    <ul>
+      <li><i><svg viewBox="0 0 12 12" data-f="tick-1"><path d="m2.6 6.3 2.3 2.3 4.6-5"/></svg></i>#43 Export endpoint</li>
+      <li><i><svg viewBox="0 0 12 12" data-f="tick-2"><path d="m2.6 6.3 2.3 2.3 4.6-5"/></svg></i>#44 Stream rows as CSV</li>
+      <li><i><svg viewBox="0 0 12 12" data-f="tick-3"><path d="m2.6 6.3 2.3 2.3 4.6-5"/></svg></i>#45 Export button</li>
+    </ul>
+  </div>
+  <div class="st-stack">
+    <div class="f-card st-pr" data-f="pr-1">
+      <span class="st-num">#46</span><b>feat(api): export endpoint</b>
+      <span class="f-label">base main · Closes #43</span>
+    </div>
+    <div class="f-card st-pr" data-f="pr-2">
+      <span class="st-num">#47</span><b>feat(api): stream rows as CSV</b>
+      <span class="f-label">Stacked on #46 · Closes #44</span>
+    </div>
+    <div class="f-card st-pr" data-f="pr-3">
+      <span class="st-num">#48</span><b>feat(ui): export button</b>
+      <span class="f-label">Stacked on #47 · Closes #45</span>
+    </div>
+  </div>
+</Film>
+<script>
+  import { spring } from './engine';
+  import { film } from './player';
+
+  film('stack', (f) => {
+    const { compact } = f;
+    const run = f.spot('run', 0, 0.5);
+    const prs = [1, 2, 3].map((n) => f.spot(`pr-${n}`));
+
+    // The command first; then each sub-issue becomes a pull request and is ticked off on the epic.
+    const typed = f.type('run', 300, 900, 260);
+    [1, 2, 3].forEach((n, index) => {
+      const at = typed + 560 + index * 1150;
+      f.show(`pr-${n}`, at, { y: 14, s: 0.96 }, 520, spring(0.28));
+      f.show(`tick-${n}`, at + 380, { s: 0.3 }, 380, spring(0.45));
+    });
+
+    const close = compact ? 280 : 320;
+    f.shoot([
+      { at: 0, x: run.x + close * 0.4, y: run.y + (compact ? 40 : 46), w: close },
+      ...prs.map((pr, index) => ({
+        at: typed + 380 + index * 1150,
+        x: compact ? f.width / 2 : pr.x - 40,
+        y: pr.y,
+        w: compact ? 320 : 380,
+        k: 18,
+      })),
+      { at: 5600, x: f.width / 2, y: f.height / 2, w: f.width, k: 22 },
+    ]);
+  });
+</script>
+<style is:global>
+  .st-term { left: calc(12*var(--u)); top: calc(12*var(--u)); width: calc(250*var(--u)); height: calc(38*var(--u)); color: #fff; }
+  .st-epic { left: calc(12*var(--u)); top: calc(62*var(--u)); width: calc(250*var(--u)); display: flex; flex-direction: column; gap: calc(6*var(--u)); padding: calc(13*var(--u)) calc(15*var(--u)) calc(9*var(--u)); }
+  .st-epic b { font-family: var(--font-display); font-size: calc(15.5*var(--u)); font-weight: 600; letter-spacing: -0.02em; }
+  .st-epic ul { list-style: none; margin: calc(3*var(--u)) 0 0; padding: 0; }
+  .film-world .st-epic li { display: flex; align-items: center; gap: calc(8*var(--u)); height: calc(26*var(--u)); box-shadow: inset 0 calc(.8*var(--u)) 0 var(--color-mist); font-size: calc(12*var(--u)); color: var(--color-charcoal); font-variant-numeric: tabular-nums; }
+  .st-epic li i { display: grid; width: calc(13*var(--u)); height: calc(13*var(--u)); border-radius: calc(3*var(--u)); box-shadow: inset 0 0 0 calc(1.1*var(--u)) var(--color-ash); }
+  .st-epic svg { width: 100%; height: 100%; border-radius: calc(3*var(--u)); background: var(--color-forest); fill: none; stroke: var(--color-paper-elev); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .st-stack { left: calc(290*var(--u)); top: calc(14*var(--u)); width: calc(378*var(--u)); display: flex; flex-direction: column; gap: calc(9*var(--u)); }
+  .st-pr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(9*var(--u)); row-gap: calc(5*var(--u)); align-items: baseline; padding: calc(11*var(--u)) calc(14*var(--u)); }
+  .st-pr:nth-child(2) { margin-left: calc(16*var(--u)); }
+  .st-pr:nth-child(3) { margin-left: calc(32*var(--u)); }
+  .st-pr b { font-size: calc(13*var(--u)); font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .st-pr .f-label { grid-column: 2; }
+  .st-num { font-family: var(--font-mono); font-size: calc(11*var(--u)); font-weight: 600; color: var(--color-forest); font-variant-numeric: tabular-nums; }
+  /* Phones: the command and the epic above, the stack beneath them. */
+  @container film (max-width: 599.9px) {
+    .st-term, .st-epic { left: calc(10*var(--u)); width: calc(320*var(--u)); }
+    .st-term { top: calc(10*var(--u)); }
+    .st-epic { top: calc(58*var(--u)); }
+    .st-stack { left: calc(10*var(--u)); top: calc(206*var(--u)); width: calc(320*var(--u)); }
+    .st-pr:nth-child(2) { margin-left: calc(10*var(--u)); }
+    .st-pr:nth-child(3) { margin-left: calc(20*var(--u)); }
+  }
+</style>

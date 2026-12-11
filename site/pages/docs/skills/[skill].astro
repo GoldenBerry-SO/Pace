@@ -1,4 +1,6 @@
 ---
+// ABOUTME: One page per engineering skill: its command, what it does and the SKILL.md the agent loads, rendered
+// ABOUTME: from plugins/engineering/skills. The imported text is marked data-upstream; the rest is this template.
 import SubPage from '../../../layouts/SubPage.astro';
 import { DOCS_SIDEBAR } from '../../../lib/sidebar-data';
 import type { SkillPage } from '../../../lib/skill-pages';
@@ -20,7 +22,7 @@ interface Props {
 }
 
 const { skill, all, categoryLabel } = Astro.props as Props;
-const currentPath = `/docs/skills/${skill.slug}`;
+const currentPath = `/docs/skills/${skill.slug}/`;
 
 // Resolve "pairs with" slugs to skill names that actually exist in the catalog.
 const allBySlug = Object.fromEntries(all.map((s) => [s.slug, s]));
@@ -30,10 +32,7 @@ const pairs = skill.pairsWith
 ---
 
 <SubPage
-  title={`${skill.slug} · Pace`}
-  description={skill.description.slice(0, 160)}
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -56,16 +55,16 @@ const pairs = skill.pairsWith
 
   <article class="skillpage">
     <header class="skillpage-header">
-      <div class="skillpage-breadcrumb">
-        <a href="/docs/skills">All skills</a>
+      <div class="skillpage-breadcrumb" data-repeats>
+        <a href="/docs/skills/">All skills</a>
         <span class="skillpage-breadcrumb-sep">/</span>
         <span>{categoryLabel}</span>
       </div>
       <h1 class="skillpage-title">
         <code>/{skill.plugin}:{skill.slug}</code>
       </h1>
-      <p class="skillpage-display-title">{skill.title}</p>
-      <p class="skillpage-description">{skill.description}</p>
+      <p class="skillpage-display-title" data-upstream>{skill.title}</p>
+      <p class="skillpage-description" data-upstream>{skill.description}</p>
       {skill.argumentHint && (
         <div class="skillpage-arghint">
           <span class="skillpage-arghint-label">Argument</span>
@@ -75,7 +74,7 @@ const pairs = skill.pairsWith
     </header>
 
     {skill.lead && (
-      <section class="skillpage-lead">
+      <section class="skillpage-lead" data-upstream>
         <p>{skill.lead}</p>
       </section>
     )}
@@ -84,25 +83,25 @@ const pairs = skill.pairsWith
       <section class="skillpage-body">
         <h2 class="skillpage-section-title">Full skill instructions</h2>
         <p class="skillpage-source-note">
-          This is the same file the agent loads when the skill triggers. Source: <a href={skill.sourceUrl} target="_blank" rel="noopener"><code>{skill.sourcePath}</code></a>.
+          The {skill.slug} skill as the agent loads it, from <a href={skill.sourceUrl} target="_blank" rel="noopener"><code>{skill.sourcePath}</code></a>.
         </p>
-        <div class="skillpage-body-content" set:html={skill.bodyHtml} />
+        <div class="skillpage-body-content" data-upstream set:html={skill.bodyHtml} />
       </section>
     )}
 
     <section class="skillpage-meta">
       <div class="skillpage-meta-block">
         <h3>Plugin</h3>
-        <p>Part of the <a href={`/plugins/${skill.plugin}`}>{skill.pluginDisplay}</a> plugin. Install with <code>claude plugin install {skill.plugin}@pace</code>.</p>
+        <p>{skill.slug} ships in the <a href={`/plugins/${skill.plugin}/`}>{skill.pluginDisplay}</a> plugin: <code>claude plugin install {skill.plugin}@pace</code></p>
       </div>
 
       {pairs.length > 0 && (
         <div class="skillpage-meta-block">
           <h3>Pairs with</h3>
-          <ul class="skillpage-pairs">
+          <ul class="skillpage-pairs" data-repeats>
             {pairs.map((p) => (
               <li>
-                <a href={`/docs/skills/${p.slug}`}>
+                <a href={`/docs/skills/${p.slug}/`}>
                   <code>/{p.plugin}:{p.slug}</code>
                 </a>
                 <span class="skillpage-pairs-desc">{p.description.slice(0, 120)}{p.description.length > 120 ? '…' : ''}</span>
@@ -113,8 +112,8 @@ const pairs = skill.pairsWith
       )}
     </section>
 
-    <footer class="skillpage-footer">
-      <a href="/docs/skills">&larr; All skills</a>
+    <footer class="skillpage-footer" data-repeats>
+      <a href="/docs/skills/">&larr; All skills</a>
       <a href={skill.sourceUrl} target="_blank" rel="noopener">View source on GitHub &rarr;</a>
     </footer>
   </article>

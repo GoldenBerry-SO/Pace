@@ -98,15 +98,12 @@ const teams: TeamCard[] = [
 ---
 
 <Base
-  title="Cookbook · Pace"
-  description="Concrete recipes for every team. Sales prep on Monday morning. Marketing reports on Friday afternoon. Engineering's stacked-PR workflow. Pick the team you're on."
   activeNav="cookbook"
-  canonicalPath="/cookbook"
 >
   <article class="ck-page">
     <header class="ck-header">
       <span class="ck-eyebrow">Cookbook</span>
-      <h1 class="ck-title">Recipes, not theory.</h1>
+      <h1 class="ck-title">Recipes for every team</h1>
       <p class="ck-lede">
         Each recipe combines Pace skills with Claude Code features (<a href="https://code.claude.com/docs/en/routines">Routines</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a>, <a href="https://code.claude.com/docs/en/sub-agents">sub-agents</a>, plan mode, <a href="https://code.claude.com/docs/en/mcp">MCP connectors</a>) and walks you through setup. Pick the team you're on.
       </p>
@@ -114,7 +111,7 @@ const teams: TeamCard[] = [
 
     <section class="ck-grid">
       {teams.map((t) => (
-        <a class="ck-card" href={`/cookbook/${t.slug}`}>
+        <a class="ck-card" href={`/cookbook/${t.slug}/`}>
           <div class="ck-card-head">
             <span class="ck-card-name">{t.name}</span>
             <span class="ck-card-count">{t.recipeCount} {t.recipeCount === 1 ? 'recipe' : 'recipes'}</span>

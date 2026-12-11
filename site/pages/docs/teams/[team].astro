@@ -1,4 +1,6 @@
 ---
+// ABOUTME: One page per team from site/lib/team-guides.ts: the plugins to install, the connectors, sample
+// ABOUTME: workflows and tips. Shared install instructions live on /docs/install/ and are linked from here.
 import SubPage from '../../../layouts/SubPage.astro';
 import type { TeamGuide } from '../../../lib/team-guides';
 import { DOCS_SIDEBAR } from '../../../lib/sidebar-data';
@@ -16,20 +18,19 @@ interface Props {
 }
 
 const { team } = Astro.props as Props;
-const currentPath = `/docs/teams/${team.slug}`;
+const currentPath = `/docs/teams/${team.slug}/`;
 
 const COWORK_DEEPLINK_BASE = 'https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace';
 const pluginSlugs = team.plugins.map((p) => p.slug);
 const cliInstallCmd = pluginSlugs.length > 0
   ? `npx pace-tools install ${pluginSlugs.join(' ')}`
   : '';
+// The team's name as it reads inside a sentence.
+const teamLower = team.name.toLowerCase();
 ---
 
 <SubPage
-  title={`${team.name} · Pace`}
-  description={team.tagline}
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -53,7 +54,7 @@ const cliInstallCmd = pluginSlugs.length > 0
   <article class="team-page">
     <header class="team-header">
       <div class="team-breadcrumb">
-        <a href="/docs/teams">All teams</a>
+        <a href="/docs/teams/">All teams</a>
         <span>/</span>
         <span>{team.name}</span>
       </div>
@@ -94,7 +95,7 @@ const cliInstallCmd = pluginSlugs.length > 0
           {team.redirect.reason}
         </p>
         <p class="team-redirect-footnote">
-          Pace still includes Anthropic's <a href="/plugins/design"><code>design</code></a> plugin in the catalog if you want UX research, accessibility audits, or dev handoff skills alongside impeccable.
+          Pace still includes Anthropic's <a href="/plugins/design/"><code>design</code></a> plugin in the catalog if you want UX research, accessibility audits, or dev handoff skills alongside impeccable.
         </p>
       </section>
     )}
@@ -103,12 +104,12 @@ const cliInstallCmd = pluginSlugs.length > 0
       <>
         <section class="team-section team-install-cta" id="install">
           <h2>Install for {team.name}</h2>
-          <p class="team-section-lede">The full {team.name.toLowerCase()} starter set is <strong>{pluginSlugs.length} plugin{pluginSlugs.length === 1 ? '' : 's'}</strong>. Pick the install path that matches you.</p>
+          <p class="team-section-lede">The {teamLower} starter set installs from Cowork or from the terminal, and the <a href="/docs/install/">install guide</a> walks through both, restart included.</p>
 
           <div class="team-install-grid">
             <div class="team-install-block">
               <h3>Cowork (no terminal)</h3>
-              <p class="team-install-block-lede">Click each link below; Cowork opens and asks you to confirm. Restart Cowork after the last one so connectors register.</p>
+              <p class="team-install-block-lede">Each link opens Cowork on one {teamLower} plugin and asks you to confirm.</p>
               <ol class="team-install-deeplinks">
                 {team.plugins.map((p, i) => (
                   <li>
@@ -125,34 +126,28 @@ const cliInstallCmd = pluginSlugs.length > 0
                   </li>
                 ))}
               </ol>
-              <div class="team-install-callout">
-                <strong>After the last install, restart Cowork.</strong> The MCP servers (Slack, HubSpot, etc.) only register cleanly on a fresh app start. Quit the app fully, then reopen it.
-              </div>
             </div>
 
             <div class="team-install-block">
               <h3>Terminal (one command)</h3>
-              <p class="team-install-block-lede">If you have <code>claude</code> on your PATH already, this installs the whole set in one go.</p>
+              <p class="team-install-block-lede">With <code>claude</code> on your PATH, one command installs the {teamLower} set.</p>
               <pre class="team-install-pre"><code>{cliInstallCmd}</code></pre>
-              <p class="team-install-aside">
-                <code>pace-tools</code> wraps <code>claude plugin install</code>; runs <code>claude plugin marketplace add GoldenBerry-SO/Pace</code> automatically if you haven't registered the marketplace yet.
-              </p>
             </div>
           </div>
         </section>
 
         <section class="team-section" id="plugins">
           <h2>Plugins to install</h2>
-          <p class="team-section-lede">Pick from this set for the role. Primary plugins are essential; companions multiply value.</p>
+          <p class="team-section-lede">For {teamLower}, the primary plugins are the core and the companions add to them.</p>
           <ul class="team-plugins-list">
             {team.plugins.map((p) => (
               <li class={`team-plugin team-plugin-${p.role}`}>
                 <div class="team-plugin-head">
-                  <a class="team-plugin-name" href={`/plugins/${p.slug}`}>{p.slug}</a>
+                  <a class="team-plugin-name" href={`/plugins/${p.slug}/`}>{p.slug}</a>
                   <span class={`team-plugin-role team-plugin-role-${p.role}`}>{p.role}</span>
                 </div>
                 <p class="team-plugin-why">{p.why}</p>
-                <code class="team-plugin-install">claude plugin install {p.slug}@pace</code>
+                <code class="team-plugin-install" data-repeats>claude plugin install {p.slug}@pace</code>
               </li>
             ))}
           </ul>
@@ -160,7 +155,7 @@ const cliInstallCmd = pluginSlugs.length > 0
 
         <section class="team-section" id="connectors">
           <h2>Connectors to set up</h2>
-          <p class="team-section-lede">Claude prompts to authorize each one the first time a relevant skill fires. You only do this once per project.</p>
+          <p class="team-section-lede">Claude asks you to authorize each of these the first time a {teamLower} skill needs it.</p>
           <ul class="team-connectors">
             {team.connectors.map((c) => (
               <li>{c}</li>
@@ -170,7 +165,7 @@ const cliInstallCmd = pluginSlugs.length > 0
 
         <section class="team-section" id="workflows">
           <h2>Workflows</h2>
-          <p class="team-section-lede">Common ways teams use these plugins day to day. Each one is a starting point; adapt the prompt to your context.</p>
+          <p class="team-section-lede">Common ways a {teamLower} team uses these plugins; adapt each prompt to your context.</p>
           <ul class="team-workflows">
             {team.workflows.map((w) => (
               <li class="team-workflow">
@@ -191,7 +186,7 @@ const cliInstallCmd = pluginSlugs.length > 0
           <section class="team-section" id="triggers">
             <h2>Just say it</h2>
             <p class="team-section-lede">
-              You don't have to memorize slash commands. After installing, type natural sentences into Claude and the right skill will fire. Each row is a real example.
+              Type a plain sentence and the matching {teamLower} skill starts, as in these examples.
             </p>
             <ul class="team-triggers">
               {team.triggers.map((t) => (
@@ -201,7 +196,7 @@ const cliInstallCmd = pluginSlugs.length > 0
                     <p>{t.say}</p>
                   </div>
                   <div class="team-trigger-arrow" aria-hidden="true">&rarr;</div>
-                  <div class="team-trigger-runs">
+                  <div class="team-trigger-runs" data-repeats>
                     <span class="team-trigger-label">Claude triggers</span>
                     <code>{t.runs}</code>
                   </div>
@@ -213,7 +208,6 @@ const cliInstallCmd = pluginSlugs.length > 0
 
         <section class="team-section" id="tips">
           <h2>Tips &amp; tricks</h2>
-          <p class="team-section-lede">Field-tested patterns from teams that have already shipped a quarter or two on these plugins.</p>
           <ul class="team-tips">
             {team.tips.map((t) => (
               <li class="team-tip">
@@ -232,7 +226,7 @@ const cliInstallCmd = pluginSlugs.length > 0
         <ul class="team-see-also-list">
           {team.seeAlso.map((s) => (
             <li>
-              <a href={`/docs/teams/${s.slug}`}>
+              <a href={`/docs/teams/${s.slug}/`}>
                 <strong>{s.label}</strong>
                 <span>{s.why}</span>
               </a>

@@ -1,0 +1,30 @@
+---
+// ABOUTME: The imprint: who runs pace.tools and how to reach them, from the company details in
+// ABOUTME: site/data/company.ts, which match the Estonian e-Business Register.
+import { company } from '../data/company';
+import Base from '../layouts/Base.astro';
+import '../styles/search.css';
+---
+<Base>
+  <article class="sp-page">
+    <header class="sp-header">
+      <h1>Imprint</h1>
+      <p class="sp-lede">Pace and pace.tools are made and run by {company.name}.</p>
+    </header>
+    <section class="sp-section">
+      <h2>Company</h2>
+      <p>{company.name}<br />{company.address.map((line) => <>{line}<br /></>)}</p>
+      <p>{company.form}.</p>
+      <p>{company.register}, registry code {company.registryCode}<br />VAT number {company.vatNumber}</p>
+      <p>Member of the management board: {company.boardMember}</p>
+    </section>
+    <section class="sp-section">
+      <h2>Contact</h2>
+      <p>Email <a href={`mailto:${company.email}`}>{company.email}</a>. Security reports go to the same address with the subject prefix [security]; the <a href="/security/">security page</a> describes the process.</p>
+    </section>
+    <section class="sp-section">
+      <h2>The software</h2>
+      <p>Pace is open source under the Apache License 2.0. The plugins in the catalog belong to their authors, credited in <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/NOTICE.md">NOTICE.md</a>.</p>
+    </section>
+  </article>
+</Base>

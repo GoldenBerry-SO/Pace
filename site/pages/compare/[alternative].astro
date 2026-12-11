@@ -1,0 +1,78 @@
+---
+// ABOUTME: One page per alternative from site/data/compare.ts: the two feature by feature, when the other one is the
+// ABOUTME: better choice, when Pace is, two questions people ask, and the maker's pages every fact came from.
+import Closing from '../../components/Closing.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Questions from '../../components/Questions.astro';
+import { type Alternative, alternatives, features } from '../../data/compare';
+import { faqPage } from '../../data/faq';
+import { longDate } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import '../../styles/search.css';
+
+export function getStaticPaths() {
+  return alternatives.map((entry) => ({ params: { alternative: entry.id }, props: { entry } }));
+}
+interface Props {
+  entry: Alternative;
+}
+const { entry } = Astro.props;
+---
+<Base activeNav="compare" jsonLd={faqPage(entry.questions)}>
+  <article class="sp-page">
+    <header class="sp-header">
+      <Crumbs href="/compare/" label="Compare" />
+      <h1>{entry.heading}</h1>
+      <p class="sp-lede">{entry.lead}</p>
+    </header>
+
+    <section class="sp-section">
+      <table class="sp-compare" id="compare">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sp-sr">Feature</span></th>
+            <th scope="col">Pace</th>
+            <th scope="col">{entry.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {features.map((feature) => (
+            <tr>
+              <th scope="row">{feature.label}</th>
+              <td data-name="Pace">{feature.ours}</td>
+              <td data-name={entry.name}>{entry.theirs[feature.id]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="sp-note">{entry.name} as its maker describes it, read on <time data-checked datetime={entry.checked}>{longDate(entry.checked)}</time>. “Not stated” means the maker's pages say nothing either way.</p>
+    </section>
+
+    <section class="sp-section sp-two">
+      <div>
+        <h2>Choose {entry.name} when</h2>
+        <ul class="sp-list" id="choose">
+          {entry.choose.map((reason) => <li>{reason}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Choose Pace when</h2>
+        <p id="fit">{entry.fit}</p>
+      </div>
+    </section>
+
+    <section class="sp-section" id="questions">
+      <h2>Questions</h2>
+      <Questions questions={entry.questions} />
+    </section>
+
+    <section class="sp-section sp-sources">
+      <h2>Sources</h2>
+      <ul class="sp-links" id="sources">
+        {entry.sources.map((source) => <li><a href={source.href} rel="noopener">{source.label}</a></li>)}
+      </ul>
+    </section>
+
+    <Closing />
+  </article>
+</Base>

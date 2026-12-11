@@ -1,0 +1,12 @@
+---
+// ABOUTME: The way back up from a guide or a comparison: the section it belongs to, as one quiet link above the
+// ABOUTME: headline. The same trail goes to search engines as a BreadcrumbList from the layout.
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+<nav aria-label="Section" class="sp-crumbs">
+  <a href={href}>&larr; {label}</a>
+</nav>

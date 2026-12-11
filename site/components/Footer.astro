@@ -1,6 +1,17 @@
 ---
----
+// ABOUTME: The footer: the mark, every public page in its groups from site/data/pages.ts, the open source links
+// ABOUTME: and the company line. The long catalog groups fold behind a disclosure and stay in the page.
+import { company } from '../data/company';
+import { footerGroups, pages } from '../data/pages';
+import { REPO_URL } from '../data/site';
 
+const groups = footerGroups.map((group) => ({
+  ...group,
+  links: pages.filter((entry) => entry.group === group.id),
+}));
+const open = groups.filter((group) => !group.folded);
+const folded = groups.filter((group) => group.folded);
+---
 <footer class="site-footer">
   <div class="footer-inner">
     <a href="/" class="footer-mark-link" aria-label="Pace home">
@@ -11,32 +22,33 @@
         </svg>
       </svg>
     </a>
-    <nav class="footer-nav" aria-label="Footer">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/plugins">Plugins</a>
-        <a href="/docs">Docs</a>
-        <a href="/cookbook">Cookbook</a>
+    <nav class="footer-nav" aria-label="All pages">
+      <div class="footer-groups">
+        {open.map((group) => (
+          <div class="footer-col">
+            <h4>{group.title}</h4>
+            {group.links.map((link) => <a href={link.path}>{link.label}</a>)}
+          </div>
+        ))}
       </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="/docs/install">Install</a>
-        <a href="/security">Security</a>
-        <a href="/privacy">Privacy</a>
-        <a href="https://impeccable.style" target="_blank" rel="noopener">Impeccable (design)</a>
-      </div>
-      <div class="footer-col">
-        <h4>Open source</h4>
-        <a href="https://github.com/GoldenBerry-SO/Pace" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
-        <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/NOTICE.md" target="_blank" rel="noopener">Attribution</a>
-      </div>
+      {folded.map((group) => (
+        <details class="footer-fold">
+          <summary>{group.title}</summary>
+          <div class="footer-fold-links">
+            {group.links.map((link) => <a href={link.path}>{link.label}</a>)}
+          </div>
+        </details>
+      ))}
     </nav>
   </div>
   <div class="footer-credit">
-    <span>Built by <a href="https://goldenberry.studio" target="_blank" rel="noopener">GoldenBerry Software</a> &middot; Apache 2.0</span>
-    <span class="footer-credit-meta">Plugins by their respective authors &middot; <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/NOTICE.md" target="_blank" rel="noopener">attribution</a></span>
+    <span>&copy; 2026 <a href={company.url}>{company.name}</a> &middot; Free and open source, Apache 2.0</span>
+    <span class="footer-credit-meta">
+      <a href={REPO_URL} target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener">License</a> &middot;
+      <a href={`${REPO_URL}/blob/main/NOTICE.md`} target="_blank" rel="noopener">Plugin attribution</a> &middot;
+      <a href="https://impeccable.style" target="_blank" rel="noopener">Impeccable (design)</a>
+    </span>
   </div>
 </footer>
 
@@ -63,11 +75,62 @@
     width: 36px;
     height: 36px;
   }
-  .footer-nav {
+  .footer-groups {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-lg);
-    justify-content: end;
+  }
+  .footer-fold {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-mist);
+  }
+  .footer-fold summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+    cursor: pointer;
+  }
+  .footer-fold summary {
+    gap: 10px;
+    list-style: none;
+  }
+  .footer-fold summary::-webkit-details-marker {
+    display: none;
+  }
+  .footer-fold summary::after {
+    content: '+';
+    color: var(--color-forest);
+    font-size: 14px;
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+  .footer-fold[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .footer-fold summary:hover {
+    color: var(--color-ink);
+  }
+  .footer-fold-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px var(--spacing-md);
+    padding: 6px 0 var(--spacing-sm);
+  }
+  .footer-fold-links a {
+    color: var(--color-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+  .footer-fold-links a:hover {
+    color: var(--color-forest);
   }
   .footer-col {
     display: flex;
@@ -119,7 +182,7 @@
       grid-template-columns: 1fr;
       gap: var(--spacing-lg);
     }
-    .footer-nav {
+    .footer-groups {
       grid-template-columns: repeat(2, 1fr);
     }
     .footer-credit {

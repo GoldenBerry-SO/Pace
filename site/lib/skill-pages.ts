@@ -26,6 +26,8 @@ function parseFrontmatter(content: string): { fm: Record<string, string>; body: 
   if (!match) return { fm: {}, body: content };
   const fm: Record<string, string> = {};
   for (const line of match[1].split('\n')) {
+    // Top-level keys only: an indented line belongs to a nested entry (an argument's own description).
+    if (/^\s/.test(line)) continue;
     const colonIdx = line.indexOf(':');
     if (colonIdx === -1) continue;
     const key = line.slice(0, colonIdx).trim();
@@ -192,14 +194,14 @@ function loadSkillsFromPlugin(repoRoot: string, pluginSlug: string, pluginDispla
     const sourceUrl = `https://github.com/GoldenBerry-SO/Pace/blob/main/${sourcePath}`;
     const sourceDirUrl = `https://github.com/GoldenBerry-SO/Pace/blob/main/${sourceDir}`;
 
-    // Rewrite relative .md links in the body to point at the GitHub source.
+    // Rewrite relative links in the body to point at the GitHub source.
     // The SKILL.md often references supporting files in the same skill dir
-    // (e.g. tdd/SKILL.md links to tests.md, mocking.md) which 404 if rendered
+    // (e.g. tdd/SKILL.md links to tests.md, a hook script) which 404 if rendered
     // as-is on /docs/skills/<slug>.
     const rewrittenBody = (rest || body).replace(
-      /\]\(([^)\s]+\.md)\)/g,
+      /\]\(([^)\s]+)\)/g,
       (full, target: string) => {
-        if (target.startsWith('http://') || target.startsWith('https://') || target.startsWith('/')) {
+        if (/^(https?:\/\/|\/|#|mailto:)/.test(target)) {
           return full;
         }
         return `](${sourceDirUrl}/${target})`;

@@ -122,7 +122,11 @@ Astro at `site/`, with `srcDir: ./site` and `outDir: ./build`. `bun run dev` for
 
 The prose validators are on. `validateProse` scans the site plus `README.md` and `README.npm.md`; `validateSkillProse` scans `skill/` with a tighter list. Both reject em dashes, the ` -- ` substitute, and a denylist of AI-tell phrases. Add a rule to `scripts/build.js` if a new one earns its place.
 
-CI (`.github/workflows/ci.yml`) runs `bun install`, `bun run build:skills` and `bun run build:site` on every push and pull request to `main`. There is no local git hook in this repo; the build is the gate.
+Every public page is listed once in `site/data/pages.ts`: its address (with the trailing slash), title, description and footer group. The layout's head, the sitemap (`site/pages/sitemap.xml.ts`), the footer and the tests read that list, so a new page needs an entry there. The pages that answer a search keep their copy in `site/data/` (`faq.ts`, `harnesses.ts`, `guides.ts`, `compare.ts`); every claim about another maker's project in `compare.ts` and `guides.ts` comes from that maker's own pages, listed as sources, with the day they were read in `CHECKED` (`site/data/site.ts`).
+
+`bun run test:site` runs the Playwright suite in `tests/site/` against the full build served by `wrangler pages dev`, so it sees the real headers, redirects and 404. `bun run share` redraws the share images in `site/public/og/` from each page's h1; a changed headline fails a test until it is run. Scripts are external files (`site/scripts/`), because the Content-Security-Policy written by `generateCFConfig` in `scripts/build.js` runs no inline script.
+
+CI (`.github/workflows/ci.yml`) runs `bun install`, `bun run build:skills`, `bun run build:site` and `bun run test:site` on every push and pull request to `main`. There is no local git hook in this repo; the build and the tests are the gate.
 
 ## Working agreements
 

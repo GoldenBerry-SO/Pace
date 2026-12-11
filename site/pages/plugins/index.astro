@@ -72,10 +72,11 @@ function detailHref(p: PluginEntry): string | null {
   // We generate detail pages for local in-repo plugins (./plugins/...).
   // External plugins (object source) link directly to their upstream.
   if (typeof p.source === 'string' && p.source.startsWith('./plugins/')) {
-    return `/plugins/${p.name}`;
+    return `/plugins/${p.name}/`;
   }
   if (p.source && typeof p.source === 'object' && p.source.url) {
-    return p.source.url;
+    // A source given as owner/repo is a GitHub repository.
+    return /^https?:\/\//.test(p.source.url) ? p.source.url : `https://github.com/${p.source.url}`;
   }
   return null;
 }
@@ -102,10 +103,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) {
 ---
 
 <SubPage
-  title="Plugins · Pace"
-  description="Browse Pace's full catalog: 50+ Claude Code plugins covering sales, marketing, engineering, finance, legal, ops, HR, product, customer support, and more. Install only the plugins your team uses."
   activeNav="plugins"
-  canonicalPath="/plugins"
   sidebarLabel="Plugins"
 >
   <Fragment slot="sidebar">
@@ -115,7 +113,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) {
           <span class="subpage-sidebar-group-title">{PLUGIN_CATEGORY_LABELS[cat]}</span>
           <ul class="subpage-sidebar-list">
             {sidebarItems[cat].map((item) => (
-              <li><a href={`/plugins/${item.slug}`}>{item.slug}</a></li>
+              <li><a href={`/plugins/${item.slug}/`}>{item.slug}</a></li>
             ))}
           </ul>
         </div>
@@ -124,7 +122,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) {
     <div class="subpage-sidebar-group">
       <span class="subpage-sidebar-group-title">All plugins</span>
       <ul class="subpage-sidebar-list">
-        <li><a href="/plugins" aria-current="page">Catalog (this page)</a></li>
+        <li><a href="/plugins/" aria-current="page">Catalog (this page)</a></li>
       </ul>
     </div>
   </Fragment>

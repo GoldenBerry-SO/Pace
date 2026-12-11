@@ -5,28 +5,15 @@
 import Base from './Base.astro';
 
 interface Props {
-  title: string;
-  description?: string;
   activeNav?: 'home' | 'plugins' | 'docs' | 'cookbook';
-  canonicalPath?: string;
+  jsonLd?: object | object[];
   sidebarLabel?: string;
 }
 
-const {
-  title,
-  description,
-  activeNav,
-  canonicalPath,
-  sidebarLabel = 'Navigation',
-} = Astro.props;
+const { activeNav, jsonLd, sidebarLabel = 'Navigation' } = Astro.props;
 ---
 
-<Base
-  title={title}
-  description={description}
-  activeNav={activeNav}
-  canonicalPath={canonicalPath}
->
+<Base activeNav={activeNav} jsonLd={jsonLd}>
   <div class="subpage-layout">
     <aside class="subpage-sidebar" aria-label={sidebarLabel}>
       <button
@@ -50,14 +37,6 @@ const {
     </div>
   </div>
 
-  <script is:inline>
-    document.addEventListener('click', (e) => {
-      const toggle = e.target.closest('.subpage-sidebar-toggle');
-      if (!toggle) return;
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-    });
-  </script>
 </Base>
 
 <style is:global>

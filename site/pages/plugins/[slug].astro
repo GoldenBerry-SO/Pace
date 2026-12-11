@@ -94,17 +94,14 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
 
 
 <SubPage
-  title={`${displayName} · Pace`}
-  description={marketplaceDescription}
   activeNav="plugins"
-  canonicalPath={`/plugins/${slug}`}
   sidebarLabel="Plugins"
 >
   <Fragment slot="sidebar">
     <div class="subpage-sidebar-group">
       <span class="subpage-sidebar-group-title">All plugins</span>
       <ul class="subpage-sidebar-list">
-        <li><a href="/plugins">Catalog</a></li>
+        <li><a href="/plugins/">Catalog</a></li>
       </ul>
     </div>
     {PLUGIN_CATEGORY_ORDER.map((cat) => (
@@ -113,7 +110,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
           <span class="subpage-sidebar-group-title">{PLUGIN_CATEGORY_LABELS[cat]}</span>
           <ul class="subpage-sidebar-list">
             {sidebarItems[cat].map((item) => (
-              <li><a href={`/plugins/${item.slug}`} aria-current={item.slug === slug ? 'page' : undefined}>{item.slug}</a></li>
+              <li><a href={`/plugins/${item.slug}/`} aria-current={item.slug === slug ? 'page' : undefined}>{item.slug}</a></li>
             ))}
           </ul>
         </div>
@@ -124,7 +121,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
   <article class="plugin-page">
     <header class="plugin-header">
       <div class="plugin-breadcrumb">
-        <a href="/plugins">All plugins</a>
+        <a href="/plugins/">All plugins</a>
         <span>/</span>
         <span>{displayName}</span>
       </div>
@@ -167,7 +164,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
     <section class="plugin-section">
       <h2>Skills ({skills.length})</h2>
       <p class="plugin-section-lede">
-        Each skill auto-triggers when its description matches what you're doing, or you can invoke explicitly via the slash command.
+        Each {displayName} skill starts when its description matches what you're doing, or from its slash command.
       </p>
       <ul class="plugin-skills-list">
         {skills.map((s) => (
@@ -185,7 +182,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
       <section class="plugin-section">
         <h2>Connectors</h2>
         <p class="plugin-section-lede">
-          MCP servers this plugin integrates with, grouped by category. Bundled servers are pre-configured in <code>.mcp.json</code>. Alternatives slot in via <a href="/docs/connectors#placeholders">the <code>~~category</code> placeholder pattern</a>.
+          MCP servers the {displayName} plugin integrates with, grouped by category: bundled ones are pre-configured in <code>.mcp.json</code>, and alternatives slot in via <a href="/docs/connectors/#placeholders">the <code>~~category</code> placeholder pattern</a>.
         </p>
         <div class="plugin-connectors-table" role="table">
           <div class="plugin-connectors-row plugin-connectors-row-head" role="row">
@@ -215,7 +212,7 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
           ))}
         </div>
         <p class="plugin-readme-cta">
-          <a href="/docs/connectors">How MCP and connectors work &rarr;</a>
+          <a href="/docs/connectors/">How MCP and connectors work &rarr;</a>
           {hasConnectorsDoc && <span class="plugin-connectors-sep"> · </span>}
           {hasConnectorsDoc && (
             <a href={`https://github.com/GoldenBerry-SO/Pace/blob/main/${pluginDir}/CONNECTORS.md`}>Full CONNECTORS.md on GitHub &rarr;</a>
@@ -228,8 +225,8 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
       <section class="plugin-section">
         <h2>Connectors</h2>
         <p class="plugin-section-lede">
-          MCP servers this plugin can talk to. Claude prompts for authorization on first use.
-          <a href="/docs/connectors"> How MCP and connectors work &rarr;</a>
+          MCP servers the {displayName} plugin can talk to; Claude asks you to authorize each on first use.
+          <a href="/docs/connectors/"> How MCP and connectors work &rarr;</a>
         </p>
         <ul class="plugin-connectors">
           {connectors.map((c) => (
@@ -261,7 +258,10 @@ for (const cat of PLUGIN_CATEGORY_ORDER) sidebarItems[cat] = [];
         </li>
       </ul>
       <p class="plugin-source-note">
-        Pace imports this plugin verbatim from upstream. We don't edit it here; customize by forking to a new directory (e.g. <code>plugins/{pluginName}-gb/</code>) and registering it separately in the marketplace.
+        {pluginName === 'engineering'
+          ? 'Pace extends Anthropic’s engineering plugin with a workflow layer written here: TDD, diagnosis, review and the stacked pull request sequence.'
+          : `Pace imports the ${displayName} plugin from upstream as it is.`}{' '}
+        To customize it, copy it to a new directory (e.g. <code>plugins/{pluginName}-gb/</code>) and register that copy in the marketplace.
       </p>
     </section>
   </article>

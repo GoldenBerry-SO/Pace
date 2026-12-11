@@ -4,14 +4,11 @@
 import SubPage from '../../layouts/SubPage.astro';
 import { DOCS_SIDEBAR } from '../../lib/sidebar-data';
 
-const currentPath = '/docs/copilot';
+const currentPath = '/docs/copilot/';
 ---
 
 <SubPage
-  title="GitHub Copilot · Pace"
-  description="Install Pace's engineering skills for GitHub Copilot with one command. Slash commands in Copilot chat, the same rules for the coding agent, and a reviewer agent for pull requests."
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -77,7 +74,7 @@ const currentPath = '/docs/copilot';
 │   ├── to-prd/SKILL.md
 │   ├── to-issues/SKILL.md
 │   ├── tdd/SKILL.md
-│   └── … 29 more, with their reference files
+│   └── … and the rest, with their reference files
 ├── prompts/
 │   ├── grill-me.prompt.md       <span class="installpage-comment"># /grill-me in Copilot chat; reads the skill</span>
 │   └── … one per skill
@@ -114,7 +111,7 @@ const currentPath = '/docs/copilot';
 /tdd                     <span class="installpage-comment"># red, green, refactor on one issue</span>
 /code-review             <span class="installpage-comment"># a second reading of the change</span></code></pre>
       <p>
-        Run <code>/setup-engineering-skills</code> once per repo first: it tells the skills where your issues live, which labels you use and where your docs are. The rest of the catalog covers debugging (<code>/diagnose</code>), incidents, documentation, deploy checklists, stacked pull requests (<code>/spec</code>, <code>/implement</code>, <code>/topr</code>), triage and architecture (<code>/improve-codebase-architecture</code>). Every skill is listed in the <a href="/docs/skills">skill catalog</a>.
+        Run <code>/setup-engineering-skills</code> once per repo first: it tells the skills where your issues live, which labels you use and where your docs are. The rest of the catalog covers debugging (<code>/diagnose</code>), incidents, documentation, deploy checklists, stacked pull requests (<code>/spec</code>, <code>/implement</code>, <code>/topr</code>), triage and architecture (<code>/improve-codebase-architecture</code>). Every skill is listed in the <a href="/docs/skills/">skill catalog</a>.
       </p>
       <p class="installpage-aside">
         One engineering skill is left out: <code>git-guardrails-claude-code</code> installs Claude Code hooks and has no Copilot equivalent.

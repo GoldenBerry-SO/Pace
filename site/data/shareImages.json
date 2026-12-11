@@ -1,0 +1,414 @@
+{
+  "/claude-code/": {
+    "image": "/og/claude-code.png",
+    "headline": "Claude Code plugins for every team"
+  },
+  "/cowork/": {
+    "image": "/og/cowork.png",
+    "headline": "Claude Cowork plugins for every team"
+  },
+  "/for-engineering/": {
+    "image": "/og/for-engineering.png",
+    "headline": "Claude tuned for shipping software"
+  },
+  "/faq/": {
+    "image": "/og/faq.png",
+    "headline": "Questions and answers"
+  },
+  "/guides/": {
+    "image": "/og/guides.png",
+    "headline": "Guides"
+  },
+  "/guides/connect-hubspot-to-claude-mcp/": {
+    "image": "/og/guides/connect-hubspot-to-claude-mcp.png",
+    "headline": "How to connect HubSpot to Claude with MCP"
+  },
+  "/guides/stacked-pull-requests-claude-code/": {
+    "image": "/og/guides/stacked-pull-requests-claude-code.png",
+    "headline": "A stacked pull request workflow with Claude Code"
+  },
+  "/guides/share-claude-code-plugins-with-team/": {
+    "image": "/og/guides/share-claude-code-plugins-with-team.png",
+    "headline": "Share Claude Code plugins with your whole team"
+  },
+  "/guides/agent-skills-github-copilot/": {
+    "image": "/og/guides/agent-skills-github-copilot.png",
+    "headline": "How to use Agent Skills in GitHub Copilot"
+  },
+  "/compare/": {
+    "image": "/og/compare.png",
+    "headline": "Pace and the alternatives"
+  },
+  "/compare/anthropic-knowledge-work-plugins/": {
+    "image": "/og/compare/anthropic-knowledge-work-plugins.png",
+    "headline": "Anthropic knowledge-work-plugins and Pace"
+  },
+  "/compare/claude-plugins-official/": {
+    "image": "/og/compare/claude-plugins-official.png",
+    "headline": "Claude official marketplace and Pace"
+  },
+  "/compare/superpowers/": {
+    "image": "/og/compare/superpowers.png",
+    "headline": "Superpowers and Pace"
+  },
+  "/compare/wshobson-agents/": {
+    "image": "/og/compare/wshobson-agents.png",
+    "headline": "wshobson/agents and Pace"
+  },
+  "/compare/awesome-copilot/": {
+    "image": "/og/compare/awesome-copilot.png",
+    "headline": "Awesome Copilot and Pace"
+  },
+  "/compare/skills-sh/": {
+    "image": "/og/compare/skills-sh.png",
+    "headline": "skills.sh and Pace"
+  },
+  "/docs/teams/": {
+    "image": "/og/docs/teams.png",
+    "headline": "Teams"
+  },
+  "/docs/teams/sales/": {
+    "image": "/og/docs/teams/sales.png",
+    "headline": "Sales"
+  },
+  "/docs/teams/marketing/": {
+    "image": "/og/docs/teams/marketing.png",
+    "headline": "Marketing"
+  },
+  "/docs/teams/engineering/": {
+    "image": "/og/docs/teams/engineering.png",
+    "headline": "Engineering"
+  },
+  "/docs/teams/data/": {
+    "image": "/og/docs/teams/data.png",
+    "headline": "Data"
+  },
+  "/docs/teams/product/": {
+    "image": "/og/docs/teams/product.png",
+    "headline": "Product"
+  },
+  "/docs/teams/design/": {
+    "image": "/og/docs/teams/design.png",
+    "headline": "Design"
+  },
+  "/docs/teams/finance/": {
+    "image": "/og/docs/teams/finance.png",
+    "headline": "Finance"
+  },
+  "/docs/teams/legal/": {
+    "image": "/og/docs/teams/legal.png",
+    "headline": "Legal"
+  },
+  "/docs/teams/operations/": {
+    "image": "/og/docs/teams/operations.png",
+    "headline": "Operations"
+  },
+  "/docs/teams/people/": {
+    "image": "/og/docs/teams/people.png",
+    "headline": "People"
+  },
+  "/docs/teams/customer-support/": {
+    "image": "/og/docs/teams/customer-support.png",
+    "headline": "Customer Support"
+  },
+  "/docs/teams/productivity/": {
+    "image": "/og/docs/teams/productivity.png",
+    "headline": "Productivity"
+  },
+  "/docs/": {
+    "image": "/og/docs.png",
+    "headline": "Docs"
+  },
+  "/docs/install/": {
+    "image": "/og/docs/install.png",
+    "headline": "Install Pace"
+  },
+  "/docs/connectors/": {
+    "image": "/og/docs/connectors.png",
+    "headline": "Connectors"
+  },
+  "/docs/copilot/": {
+    "image": "/og/docs/copilot.png",
+    "headline": "Pace for GitHub Copilot"
+  },
+  "/docs/skills/": {
+    "image": "/og/docs/skills.png",
+    "headline": "Engineering skill catalog"
+  },
+  "/cookbook/": {
+    "image": "/og/cookbook.png",
+    "headline": "Recipes for every team"
+  },
+  "/cookbook/sales/": {
+    "image": "/og/cookbook/sales.png",
+    "headline": "Sales"
+  },
+  "/cookbook/marketing/": {
+    "image": "/og/cookbook/marketing.png",
+    "headline": "Marketing"
+  },
+  "/cookbook/engineering/": {
+    "image": "/og/cookbook/engineering.png",
+    "headline": "Engineering cookbook"
+  },
+  "/cookbook/data/": {
+    "image": "/og/cookbook/data.png",
+    "headline": "Data"
+  },
+  "/cookbook/product/": {
+    "image": "/og/cookbook/product.png",
+    "headline": "Product"
+  },
+  "/cookbook/design/": {
+    "image": "/og/cookbook/design.png",
+    "headline": "Design"
+  },
+  "/cookbook/finance/": {
+    "image": "/og/cookbook/finance.png",
+    "headline": "Finance"
+  },
+  "/cookbook/legal/": {
+    "image": "/og/cookbook/legal.png",
+    "headline": "Legal"
+  },
+  "/cookbook/operations/": {
+    "image": "/og/cookbook/operations.png",
+    "headline": "Operations"
+  },
+  "/cookbook/people/": {
+    "image": "/og/cookbook/people.png",
+    "headline": "People"
+  },
+  "/cookbook/customer-support/": {
+    "image": "/og/cookbook/customer-support.png",
+    "headline": "Customer Support"
+  },
+  "/cookbook/productivity/": {
+    "image": "/og/cookbook/productivity.png",
+    "headline": "Productivity"
+  },
+  "/plugins/": {
+    "image": "/og/plugins.png",
+    "headline": "Plugins"
+  },
+  "/plugins/cowork-plugin-management/": {
+    "image": "/og/plugins/cowork-plugin-management.png",
+    "headline": "Plugin Management"
+  },
+  "/plugins/customer-support/": {
+    "image": "/og/plugins/customer-support.png",
+    "headline": "Customer Support"
+  },
+  "/plugins/data/": {
+    "image": "/og/plugins/data.png",
+    "headline": "Data"
+  },
+  "/plugins/design/": {
+    "image": "/og/plugins/design.png",
+    "headline": "Design"
+  },
+  "/plugins/engineering/": {
+    "image": "/og/plugins/engineering.png",
+    "headline": "Engineering"
+  },
+  "/plugins/enterprise-search/": {
+    "image": "/og/plugins/enterprise-search.png",
+    "headline": "Enterprise Search"
+  },
+  "/plugins/finance/": {
+    "image": "/og/plugins/finance.png",
+    "headline": "Finance"
+  },
+  "/plugins/human-resources/": {
+    "image": "/og/plugins/human-resources.png",
+    "headline": "Human Resources"
+  },
+  "/plugins/legal/": {
+    "image": "/og/plugins/legal.png",
+    "headline": "Legal"
+  },
+  "/plugins/marketing/": {
+    "image": "/og/plugins/marketing.png",
+    "headline": "Marketing"
+  },
+  "/plugins/operations/": {
+    "image": "/og/plugins/operations.png",
+    "headline": "Operations"
+  },
+  "/plugins/pdf-viewer/": {
+    "image": "/og/plugins/pdf-viewer.png",
+    "headline": "PDF Viewer"
+  },
+  "/plugins/product-management/": {
+    "image": "/og/plugins/product-management.png",
+    "headline": "Product Management"
+  },
+  "/plugins/productivity/": {
+    "image": "/og/plugins/productivity.png",
+    "headline": "Productivity"
+  },
+  "/plugins/sales/": {
+    "image": "/og/plugins/sales.png",
+    "headline": "Sales"
+  },
+  "/plugins/small-business/": {
+    "image": "/og/plugins/small-business.png",
+    "headline": "Small Business"
+  },
+  "/plugins/apollo/": {
+    "image": "/og/plugins/apollo.png",
+    "headline": "Apollo.io"
+  },
+  "/plugins/brand-voice/": {
+    "image": "/og/plugins/brand-voice.png",
+    "headline": "Brand Voice"
+  },
+  "/plugins/common-room/": {
+    "image": "/og/plugins/common-room.png",
+    "headline": "Common Room"
+  },
+  "/plugins/slack/": {
+    "image": "/og/plugins/slack.png",
+    "headline": "Slack"
+  },
+  "/plugins/zoom-plugin/": {
+    "image": "/og/plugins/zoom-plugin.png",
+    "headline": "Zoom"
+  },
+  "/docs/skills/architecture/": {
+    "image": "/og/docs/skills/architecture.png",
+    "headline": "/engineering:architecture"
+  },
+  "/docs/skills/careful-review/": {
+    "image": "/og/docs/skills/careful-review.png",
+    "headline": "/engineering:careful-review"
+  },
+  "/docs/skills/code-review/": {
+    "image": "/og/docs/skills/code-review.png",
+    "headline": "/engineering:code-review"
+  },
+  "/docs/skills/codex-review/": {
+    "image": "/og/docs/skills/codex-review.png",
+    "headline": "/engineering:codex-review"
+  },
+  "/docs/skills/debug/": {
+    "image": "/og/docs/skills/debug.png",
+    "headline": "/engineering:debug"
+  },
+  "/docs/skills/deploy-checklist/": {
+    "image": "/og/docs/skills/deploy-checklist.png",
+    "headline": "/engineering:deploy-checklist"
+  },
+  "/docs/skills/diagnose/": {
+    "image": "/og/docs/skills/diagnose.png",
+    "headline": "/engineering:diagnose"
+  },
+  "/docs/skills/documentation/": {
+    "image": "/og/docs/skills/documentation.png",
+    "headline": "/engineering:documentation"
+  },
+  "/docs/skills/e2e-test/": {
+    "image": "/og/docs/skills/e2e-test.png",
+    "headline": "/engineering:e2e-test"
+  },
+  "/docs/skills/find-missing-tests/": {
+    "image": "/og/docs/skills/find-missing-tests.png",
+    "headline": "/engineering:find-missing-tests"
+  },
+  "/docs/skills/git-guardrails-claude-code/": {
+    "image": "/og/docs/skills/git-guardrails-claude-code.png",
+    "headline": "/engineering:git-guardrails-claude-code"
+  },
+  "/docs/skills/grill-me/": {
+    "image": "/og/docs/skills/grill-me.png",
+    "headline": "/engineering:grill-me"
+  },
+  "/docs/skills/grill-with-docs/": {
+    "image": "/og/docs/skills/grill-with-docs.png",
+    "headline": "/engineering:grill-with-docs"
+  },
+  "/docs/skills/implement/": {
+    "image": "/og/docs/skills/implement.png",
+    "headline": "/engineering:implement"
+  },
+  "/docs/skills/improve-codebase-architecture/": {
+    "image": "/og/docs/skills/improve-codebase-architecture.png",
+    "headline": "/engineering:improve-codebase-architecture"
+  },
+  "/docs/skills/incident-response/": {
+    "image": "/og/docs/skills/incident-response.png",
+    "headline": "/engineering:incident-response"
+  },
+  "/docs/skills/next/": {
+    "image": "/og/docs/skills/next.png",
+    "headline": "/engineering:next"
+  },
+  "/docs/skills/prototype/": {
+    "image": "/og/docs/skills/prototype.png",
+    "headline": "/engineering:prototype"
+  },
+  "/docs/skills/review/": {
+    "image": "/og/docs/skills/review.png",
+    "headline": "/engineering:review"
+  },
+  "/docs/skills/security-review/": {
+    "image": "/og/docs/skills/security-review.png",
+    "headline": "/engineering:security-review"
+  },
+  "/docs/skills/setup-engineering-skills/": {
+    "image": "/og/docs/skills/setup-engineering-skills.png",
+    "headline": "/engineering:setup-engineering-skills"
+  },
+  "/docs/skills/setup-pre-commit/": {
+    "image": "/og/docs/skills/setup-pre-commit.png",
+    "headline": "/engineering:setup-pre-commit"
+  },
+  "/docs/skills/ship-pr/": {
+    "image": "/og/docs/skills/ship-pr.png",
+    "headline": "/engineering:ship-pr"
+  },
+  "/docs/skills/spec/": {
+    "image": "/og/docs/skills/spec.png",
+    "headline": "/engineering:spec"
+  },
+  "/docs/skills/standup/": {
+    "image": "/og/docs/skills/standup.png",
+    "headline": "/engineering:standup"
+  },
+  "/docs/skills/system-design/": {
+    "image": "/og/docs/skills/system-design.png",
+    "headline": "/engineering:system-design"
+  },
+  "/docs/skills/tdd/": {
+    "image": "/og/docs/skills/tdd.png",
+    "headline": "/engineering:tdd"
+  },
+  "/docs/skills/tech-debt/": {
+    "image": "/og/docs/skills/tech-debt.png",
+    "headline": "/engineering:tech-debt"
+  },
+  "/docs/skills/testing-strategy/": {
+    "image": "/og/docs/skills/testing-strategy.png",
+    "headline": "/engineering:testing-strategy"
+  },
+  "/docs/skills/to-issues/": {
+    "image": "/og/docs/skills/to-issues.png",
+    "headline": "/engineering:to-issues"
+  },
+  "/docs/skills/to-prd/": {
+    "image": "/og/docs/skills/to-prd.png",
+    "headline": "/engineering:to-prd"
+  },
+  "/docs/skills/topr/": {
+    "image": "/og/docs/skills/topr.png",
+    "headline": "/engineering:topr"
+  },
+  "/docs/skills/triage/": {
+    "image": "/og/docs/skills/triage.png",
+    "headline": "/engineering:triage"
+  },
+  "/docs/skills/zoom-out/": {
+    "image": "/og/docs/skills/zoom-out.png",
+    "headline": "/engineering:zoom-out"
+  }
+}

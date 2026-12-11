@@ -5,7 +5,6 @@ import Base from '../layouts/Base.astro';
 <Base
   title="Page not found · Pace"
   description="The page you're looking for doesn't exist on pace.tools. Try the catalog, the docs, or the cookbook."
-  noIndex={true}
   theme="dark"
 >
   <article class="oh-no">
@@ -24,13 +23,13 @@ import Base from '../layouts/Base.astro';
         <div class="window-body">
           <span class="window-icon" aria-hidden="true">!</span>
           <div class="window-message">
-            <p id="oh-no-title" class="window-message-title">We don't have a workflow for this URL.</p>
-            <p class="window-message-body">Try the <a href="/plugins">catalog</a>, the <a href="/cookbook">cookbook</a>, or the <a href="/docs">docs</a>.</p>
+            <h1 id="oh-no-title" class="window-message-title">We don't have a workflow for this URL</h1>
+            <p class="window-message-body">Try the <a href="/plugins/">catalog</a>, the <a href="/cookbook/">cookbook</a>, or the <a href="/docs/">docs</a>.</p>
           </div>
         </div>
         <div class="window-buttons">
           <a class="cta-outline" href="/">Take me home</a>
-          <a class="cta-outline cta-outline-quiet" href="/plugins">Browse plugins</a>
+          <a class="cta-outline cta-outline-quiet" href="/plugins/">Browse plugins</a>
         </div>
       </div>
     </div>

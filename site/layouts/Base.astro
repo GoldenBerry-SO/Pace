@@ -1,46 +1,86 @@
 ---
+// ABOUTME: Every page's shell: the head (title, description, address, share image, structured data), the header and
+// ABOUTME: the footer. A page listed in site/data/pages.ts gets its title and description from there.
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/main.css';
+import { company } from '../data/company';
+import { findPage, trail } from '../data/pages';
+import shareImages from '../data/shareImages.json';
+import { LICENSE_URL, REPO_URL, SITE, VERSION, jsonLd as ldText } from '../data/site';
 
 interface Props {
-  title: string;
+  /** For a page outside the registry (the 404). A listed page takes both from site/data/pages.ts. */
+  title?: string;
   description?: string;
-  activeNav?: 'home' | 'plugins' | 'docs' | 'cookbook';
-  canonicalPath?: string;
-  noIndex?: boolean;
+  activeNav?: 'home' | 'plugins' | 'docs' | 'cookbook' | 'guides' | 'compare';
   hideHeader?: boolean;
   hideFooter?: boolean;
   mainClass?: string;
-  ogImage?: string;
   ogType?: 'website' | 'article';
+  /** Structured data for this page, one entry or several: a page with questions its FAQPage, a guide its Article.
+   *  The home page describes the software, the site and its maker by itself; inner pages get their breadcrumb. */
   jsonLd?: object | object[];
   theme?: 'light' | 'dark';
 }
 
-const {
-  title,
-  description = 'AI specialists for every role at your company. Sales preps calls, engineers ship PRs, finance closes the month, marketing ships campaigns. Each role gets Claude tuned to your team and connected to your real tools (HubSpot, Slack, Snowflake, Notion, Linear).',
-  activeNav,
-  canonicalPath,
-  noIndex = false,
-  hideHeader = false,
-  hideFooter = false,
-  mainClass,
-  ogImage = '/og-image.svg',
-  ogType = 'website',
-  jsonLd,
-  theme = 'light',
-} = Astro.props;
+const { activeNav, hideHeader = false, hideFooter = false, mainClass, ogType = 'website', jsonLd, theme = 'light' } =
+  Astro.props;
 
-const SITE_URL = 'https://pace.tools';
-const canonical = canonicalPath
-  ? `${SITE_URL}${canonicalPath}`
-  : undefined;
-const ogImageAbs = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
-const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const entry = findPage(Astro.url.pathname);
+const title = entry?.title ?? Astro.props.title;
+const description = entry?.description ?? Astro.props.description;
+if (!title || !description) throw new Error(`${Astro.url.pathname} is not in site/data/pages.ts and passes no title`);
+// A page outside the registry is kept out of search and has no address to declare.
+const canonical = entry ? `${SITE}${entry.path}` : undefined;
+const drawn = entry && (shareImages as Record<string, { image: string }>)[entry.path]?.image;
+const imageUrl = `${SITE}${drawn ?? '/og.png'}`;
+const maker = `${SITE}/#organization`;
+
+const graph: object[] =
+  entry?.path === '/'
+    ? [
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Pace',
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'macOS, Linux, Windows',
+          description,
+          url: `${SITE}/`,
+          image: imageUrl,
+          license: LICENSE_URL,
+          softwareVersion: VERSION,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          publisher: { '@id': maker },
+        },
+        { '@type': 'WebSite', name: 'Pace', url: `${SITE}/`, publisher: { '@id': maker } },
+        {
+          '@type': 'Organization',
+          '@id': maker,
+          name: company.name,
+          url: company.url,
+          logo: `${SITE}/apple-touch-icon.png`,
+          sameAs: [REPO_URL],
+        },
+      ]
+    : [
+        ...(entry
+          ? [
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: trail(entry.path).map((step, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  name: step.path === '/' ? 'Pace' : step.label,
+                  item: `${SITE}${step.path}`,
+                })),
+              },
+            ]
+          : []),
+        ...[jsonLd ?? []].flat(),
+      ];
 ---
 
 <!DOCTYPE html>
@@ -52,8 +92,7 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="description" content={description}>
   <meta name="theme-color" content={theme === 'dark' ? '#101615' : '#f3f1e9'}>
   <meta name="color-scheme" content={theme}>
-  {noIndex && <meta name="robots" content="noindex,nofollow">}
-  {!noIndex && <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">}
+  {!entry && <meta name="robots" content="noindex">}
   {canonical && <link rel="canonical" href={canonical}>}
 
   <!-- Open Graph -->
@@ -62,18 +101,18 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
-  <meta property="og:image" content={ogImageAbs}>
+  <meta property="og:image" content={imageUrl}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pace: AI specialists for every team at your company">
+  <meta property="og:image:alt" content={title}>
   {canonical && <meta property="og:url" content={canonical}>}
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
-  <meta name="twitter:image" content={ogImageAbs}>
-  <meta name="twitter:image:alt" content="Pace: AI specialists for every team at your company">
+  <meta name="twitter:image" content={imageUrl}>
+  <meta name="twitter:image:alt" content={title}>
 
   <!-- Icons + sitemap -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -82,11 +121,10 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
-  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
-  {jsonLdArray.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  ))}
+  {graph.length > 0 && <script type="application/ld+json" set:html={ldText({ '@graph': graph })} />}
+  <script src="../scripts/canonical-host.ts"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -95,48 +133,6 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <slot />
   </main>
   {!hideFooter && <Footer />}
-
-  <script is:inline>
-    // Scroll-reveal: flip data-reveal-shown when elements enter the viewport.
-    // Once shown, they stay shown (no re-trigger on scroll back up).
-    (() => {
-      const els = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
-      if (!els.length) return;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced || !('IntersectionObserver' in window)) {
-        els.forEach((el) => el.setAttribute('data-reveal-shown', ''));
-        return;
-      }
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute('data-reveal-shown', '');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-      els.forEach((el) => obs.observe(el));
-    })();
-
-    // PromptBlock copy: delegated click handler.
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest && e.target.closest('[data-prompt-copy]');
-      if (!btn) return;
-      const targetId = btn.getAttribute('data-prompt-copy');
-      const body = document.getElementById(targetId);
-      if (!body || !navigator.clipboard) return;
-      const text = body.innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        btn.setAttribute('data-copied', '');
-        const label = btn.querySelector('.prompt-block-copy-label');
-        const original = label ? label.textContent : null;
-        if (label) label.textContent = 'Copied';
-        setTimeout(() => {
-          btn.removeAttribute('data-copied');
-          if (label && original) label.textContent = original;
-        }, 1600);
-      }).catch(() => {});
-    });
-  </script>
 </body>
 </html>
+<script src="../scripts/page.ts"></script>

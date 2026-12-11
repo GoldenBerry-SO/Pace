@@ -7,7 +7,7 @@ import {
   CONNECTOR_GROUP_LABELS,
 } from '../../lib/connector-data';
 
-const currentPath = '/docs/connectors';
+const currentPath = '/docs/connectors/';
 
 const grouped: Record<string, typeof CONNECTOR_CATEGORIES> = {};
 for (const g of CONNECTOR_GROUP_ORDER) grouped[g] = [];
@@ -17,10 +17,7 @@ for (const c of CONNECTOR_CATEGORIES) {
 ---
 
 <SubPage
-  title="Connectors · Pace"
-  description="How Pace plugins connect to your real tools (Slack, HubSpot, Snowflake, Notion, Linear, and dozens more) through the Model Context Protocol. Install flow, OAuth authorization, swappable connectors, and the full category catalog."
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -100,7 +97,7 @@ claude plugin install sales@pace</code></pre>
       <p>The first time a skill needs the connector, Claude prompts for the URL. Provide your account's MCP endpoint, authorize, and Claude saves both for future use.</p>
 
       <h3>Local stdio (npx-installed)</h3>
-      <p>One pattern uses a local MCP server that runs via <code>npx</code> on your machine: no remote auth, no API keys. The <a href="/plugins/pdf-viewer"><strong>pdf-viewer</strong></a> plugin uses this. Its <code>.mcp.json</code> declares a stdio server; <code>npx</code> auto-installs the package the first time it runs. Useful for tools that operate on your local file system.</p>
+      <p>One pattern uses a local MCP server that runs via <code>npx</code> on your machine: no remote auth, no API keys. The <a href="/plugins/pdf-viewer/"><strong>pdf-viewer</strong></a> plugin uses this. Its <code>.mcp.json</code> declares a stdio server; <code>npx</code> auto-installs the package the first time it runs. Useful for tools that operate on your local file system.</p>
     </section>
 
     <section class="connectors-section" id="placeholders">
@@ -141,7 +138,7 @@ claude plugin install sales@pace</code></pre>
       <ol>
         <li><strong>Authorize a different MCP server in the same category.</strong> Skills reference connectors by category (<code>~~CRM</code>), so any MCP server in that category resolves. Authorize Salesforce instead of HubSpot and the sales skills keep working.</li>
         <li><strong>Edit the plugin's <code>.mcp.json</code> locally.</strong> Add an entry, change a URL, point at your own deployment. Trade-off: you've forked the plugin and lose upstream syncs.</li>
-        <li><strong>Fork the plugin for your company.</strong> Copy <code>plugins/&lt;name&gt;/</code> to <code>plugins/&lt;name&gt;-custom/</code>, edit <code>.mcp.json</code> there, register the fork in <code>marketplace.json</code>. See <a href="/docs#customizing">Customizing plugins</a> for the full pattern.</li>
+        <li><strong>Fork the plugin for your company.</strong> Copy <code>plugins/&lt;name&gt;/</code> to <code>plugins/&lt;name&gt;-custom/</code>, edit <code>.mcp.json</code> there, register the fork in <code>marketplace.json</code>. See <a href="/docs/#customizing">Customizing plugins</a> for the full pattern.</li>
       </ol>
     </section>
 
@@ -182,7 +179,7 @@ claude plugin install sales@pace</code></pre>
                   </span>
                   <span class="connectors-cell-used" role="cell">
                     {c.usedBy.map((p) => (
-                      <a href={`/plugins/${p}`} class="connectors-plugin-link"><code>{p}</code></a>
+                      <a href={`/plugins/${p}/`} class="connectors-plugin-link"><code>{p}</code></a>
                     ))}
                   </span>
                 </div>

@@ -4,14 +4,11 @@ import PromptBlock from '../../components/PromptBlock.astro';
 ---
 
 <Base
-  title="Design cookbook · Pace"
-  description="Design recipes for the Pace marketplace. "
   activeNav="cookbook"
-  canonicalPath="/cookbook/design"
 >
   <article class="usecases-page">
     <header class="usecases-team-page-head">
-      <a class="usecases-back-link" href="/cookbook">&larr; All cookbooks</a>
+      <a class="usecases-back-link" href="/cookbook/">&larr; All cookbooks</a>
       <span class="usecases-eyebrow">Design cookbook</span>
       <h1>Design</h1>
       <p class="usecases-team-page-tagline">Design audits on every PR. Brand-voice enforcement on shipped content. Defers to impeccable for the frontend craft Pace doesn't own.</p>
@@ -22,7 +19,7 @@ import PromptBlock from '../../components/PromptBlock.astro';
           <span class="usecase-card-badge">Marquee recipe</span>
           <h3>Per-PR design audit before review</h3>
           <p class="usecase-outcome">Design regressions caught before a reviewer ever clicks "request changes".</p>
-          <p>Every PR touching CSS / JSX / Vue templates runs <code>/impeccable audit</code> against the changed files. Findings (contrast issues, anti-pattern hits from impeccable's 50+ detection rules, layout regressions) post as inline comments. Reviewers see the design diff alongside the code diff.</p>
+          <p>Every PR touching CSS / JSX / Vue templates runs <code>/impeccable audit</code> against the changed files. Findings (contrast issues, anti-pattern hits from impeccable's detection rules, layout regressions) post as inline comments. Reviewers see the design diff alongside the code diff.</p>
           <dl class="usecase-meta">
             <div><dt>Trigger</dt><dd>Routine, GitHub trigger on <code>pull_request.opened</code> against frontend repos</dd></div>
             <div><dt>Skills</dt><dd><code>/impeccable audit</code>, <code>/impeccable critique</code></dd></div>
@@ -32,10 +29,9 @@ import PromptBlock from '../../components/PromptBlock.astro';
 
         <aside class="design-defers">
           <div class="design-defers-text">
-            <span class="design-defers-eyebrow">Why design defers</span>
-            <h3>Pace defers to impeccable for frontend craft.</h3>
+            <h3>Pace defers to impeccable for frontend craft</h3>
             <p>
-              <a href="https://impeccable.style">Impeccable</a> is a separate Apache 2.0 skill kit focused entirely on frontend craft for AI coding agents. One router (<code>/impeccable</code>) with 23 sub-commands across typography, color, layout, motion, accessibility, UX writing, design systems, and dev handoff. It runs in every harness Pace runs in (Claude Code, Cursor, Gemini CLI, Codex CLI, and 8 more).
+              <a href="https://impeccable.style">Impeccable</a> is a separate Apache 2.0 skill kit focused entirely on frontend craft for AI coding agents. One router (<code>/impeccable</code>) with sub-commands across typography, color, layout, motion, accessibility, UX writing, design systems, and dev handoff. It installs into Claude Code, Cursor, Gemini CLI, Codex CLI and more.
             </p>
             <p>
               Pace's site, build pipeline, and multi-harness install machinery were forked from impeccable; the two projects share a maintainer ethos but ship independently.
@@ -51,7 +47,7 @@ import PromptBlock from '../../components/PromptBlock.astro';
         <div class="usecases-impeccable-grid">
           <article class="usecase-card">
             <h3>Brand-voice enforcement on every PR</h3>
-            <p class="usecase-outcome">Voice drift caught before it ships, not after the campaign runs.</p>
+            <p class="usecase-outcome">Voice drift caught before it ships.</p>
             <p>Any PR that touches landing pages, blog posts, or email templates auto-runs <code>brand-voice-enforcement</code> from the brand-voice plugin and posts inline comments with concrete fixes. Pairs with the marketing plugin's <code>draft-content</code> when a section needs a rewrite from scratch.</p>
             <dl class="usecase-meta">
               <div><dt>Trigger</dt><dd>Routine, GitHub trigger on <code>pull_request.opened</code> for content/CMS repos</dd></div>

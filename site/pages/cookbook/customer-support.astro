@@ -4,14 +4,11 @@ import PromptBlock from '../../components/PromptBlock.astro';
 ---
 
 <Base
-  title="Customer Support cookbook · Pace"
-  description="Customer support recipes for the Pace marketplace. Ticket triage in real time. Macro suggestions that match your voice. Escalation routing that respects who's on-call."
   activeNav="cookbook"
-  canonicalPath="/cookbook/customer-support"
 >
   <article class="usecases-page">
     <header class="usecases-team-page-head">
-      <a class="usecases-back-link" href="/cookbook">&larr; All cookbooks</a>
+      <a class="usecases-back-link" href="/cookbook/">&larr; All cookbooks</a>
       <span class="usecases-eyebrow">Customer Support cookbook</span>
       <h1>Customer Support</h1>
       <p class="usecases-team-page-tagline">Ticket triage in real time. Macro suggestions that match your voice. Escalation routing that respects who's on-call.</p>
@@ -68,7 +65,7 @@ in the incoming text field.
      urgency (P1/P2/P3) and category.
   2. Pull the customer's account context from HubSpot
      (plan tier, recent activity, prior tickets).
-  3. Run draft-response : tone
+  3. Run draft-response: tone
      should match the segment (enterprise / SMB / free).
      Park the draft in the conversation as a private note
      for the human agent to review before sending.

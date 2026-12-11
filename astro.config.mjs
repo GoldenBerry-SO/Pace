@@ -1,23 +1,19 @@
+// ABOUTME: The site's build: Astro, static output for Cloudflare Pages, every page a directory served with a
+// ABOUTME: trailing slash. The sitemap is a page of its own (site/pages/sitemap.xml.ts), fed by site/data/pages.ts.
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://pace.tools',
   srcDir: './site',
   publicDir: './site/public',
   output: 'static',
+  trailingSlash: 'always',
   build: {
     format: 'directory',
   },
   outDir: './build',
-  integrations: [
-    sitemap({
-      changefreq: 'weekly',
-      priority: 0.7,
-      lastmod: new Date(),
-      filter: (page) => !page.includes('/privacy'),
-    }),
-  ],
+  // Nothing is inlined into the HTML: every script stays a file of its own, so the site's
+  // Content-Security-Policy (scripts/build.js, generateCFConfig) runs no inline script.
   vite: {
     build: {
       assetsInlineLimit: 0,

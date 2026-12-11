@@ -374,15 +374,12 @@ const _skills: Record<string, SkillEntry> = {
 ---
 
 <Base
-  title="Engineering cookbook · Pace"
-  description="Deep-dive engineering recipes: the stacked-PR workflow (spec → implement → review → topr → next), TDD, careful-review, diagnose, security-review, ship-pr, grill-me, and the rest of the engineering plugin's 34 skills."
   activeNav="cookbook"
-  canonicalPath="/cookbook/engineering"
 >
   <article class="usecases-page">
     <header class="usecases-header">
       <span class="usecases-eyebrow">Engineering cookbook</span>
-      <p class="usecases-back-link"><a href="/cookbook">&larr; Back to all cookbooks</a></p>
+      <p class="usecases-back-link"><a href="/cookbook/">&larr; Back to all cookbooks</a></p>
       <h1>Engineering cookbook</h1>
       <p class="usecases-lede">
         Five recipes (skill chains) cover most engineering work. Recipes are how skills compose into a finished result: fuzzy discovery, methodical shipping, design-aware frontend work that pairs Pace with <a href="https://impeccable.style">impeccable</a>, a pre-ship quality gate, and a disciplined bug hunt. Each step has a one-line description and a <strong>Why it matters</strong> note so you can tell when to skip it and when not to.
@@ -415,28 +412,28 @@ const _skills: Record<string, SkillEntry> = {
         <li>
           <span class="eng-howto-step-num">1</span>
           <div>
-            <h3>Open a session where the plugin is installed.</h3>
+            <h3>Open a session where the plugin is installed</h3>
             <p>Cowork (claude.ai) or Claude Code in your terminal. The agent needs the engineering plugin loaded; if it isn't, the slash commands the recipe uses won't resolve.</p>
           </div>
         </li>
         <li>
           <span class="eng-howto-step-num">2</span>
           <div>
-            <h3>Copy the kickoff prompt from the recipe and paste it.</h3>
+            <h3>Copy the kickoff prompt from the recipe and paste it</h3>
             <p>You don't type <code>/prototype</code> or <code>/spec</code> yourself. The natural-language kickoff prompt routes to the right skills; the slash-command chips in the chain are showing you what the agent will invoke under the hood.</p>
           </div>
         </li>
         <li>
           <span class="eng-howto-step-num">3</span>
           <div>
-            <h3>Swap the example task for your real one.</h3>
+            <h3>Swap the example task for your real one</h3>
             <p>Every kickoff prompt uses a placeholder task (e.g. <em>bulk-CSV import</em>). Replace it with whatever you're actually building before you send. Constraints, file paths, and acceptance criteria help the agent pick the right slice.</p>
           </div>
         </li>
         <li>
           <span class="eng-howto-step-num">4</span>
           <div>
-            <h3>"Stop after step N" means the agent pauses and waits.</h3>
+            <h3>"Stop after step N" means the agent pauses and waits</h3>
             <p>When the kickoff prompt says "stop after step 2 so I can review," the agent will run through step 2 and then wait for your reply. Type <code>continue</code> to proceed, redirect with a new instruction, or course-correct on the previous step's output.</p>
           </div>
         </li>
@@ -500,10 +497,10 @@ const _skills: Record<string, SkillEntry> = {
     <section class="eng-foot">
       <h3>Want every skill spelled out?</h3>
       <p>
-        The <a href="/docs/skills">skill catalog</a> lists every one of the 34 engineering skills with the SKILL.md frontmatter, trigger phrases, and source files. Use it as a reference; come back here for the recipes that compose them.
+        The <a href="/docs/skills/">skill catalog</a> lists every engineering skill with the SKILL.md frontmatter, trigger phrases, and source files. Use it as a reference; come back here for the recipes that compose them.
       </p>
       <p>
-        Not on engineering? The <a href="/cookbook">main cookbook</a> has the per-team marquee recipes.
+        Not on engineering? The <a href="/cookbook/">main cookbook</a> has the per-team marquee recipes.
       </p>
     </section>
   </article>
