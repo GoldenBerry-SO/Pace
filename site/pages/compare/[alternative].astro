@@ -1,8 +1,9 @@
 ---
-// ABOUTME: One page per alternative from site/data/compare.ts: the two feature by feature, when the other one is the
-// ABOUTME: better choice, when Pace is, two questions people ask, and the maker's pages every fact came from.
+// ABOUTME: One page per alternative from site/data/compare.ts: when the other one is the better choice and when Pace
+// ABOUTME: is, the two feature by feature, two questions people ask, and the maker's pages every fact came from.
 import Closing from '../../components/Closing.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
 import Questions from '../../components/Questions.astro';
 import { type Alternative, alternatives, features } from '../../data/compare';
 import { faqPage } from '../../data/faq';
@@ -26,12 +27,25 @@ const { entry } = Astro.props;
       <p class="sp-lede">{entry.lead}</p>
     </header>
 
+    <section class="sp-section sp-two">
+      <div class="sp-verdict">
+        <h2>Choose {entry.name} when</h2>
+        <ul class="sp-list" id="choose">
+          {entry.choose.map((reason) => <li>{reason}</li>)}
+        </ul>
+      </div>
+      <div class="sp-verdict sp-verdict-ours">
+        <h2><Mark />Choose Pace when</h2>
+        <p id="fit">{entry.fit}</p>
+      </div>
+    </section>
+
     <section class="sp-section">
       <table class="sp-compare" id="compare">
         <thead>
           <tr>
             <th scope="col"><span class="sp-sr">Feature</span></th>
-            <th scope="col">Pace</th>
+            <th scope="col"><span class="sp-pace"><Mark />Pace</span></th>
             <th scope="col">{entry.name}</th>
           </tr>
         </thead>
@@ -46,19 +60,6 @@ const { entry } = Astro.props;
         </tbody>
       </table>
       <p class="sp-note">{entry.name} as its maker describes it, read on <time data-checked datetime={entry.checked}>{longDate(entry.checked)}</time>. “Not stated” means the maker's pages say nothing either way.</p>
-    </section>
-
-    <section class="sp-section sp-two">
-      <div>
-        <h2>Choose {entry.name} when</h2>
-        <ul class="sp-list" id="choose">
-          {entry.choose.map((reason) => <li>{reason}</li>)}
-        </ul>
-      </div>
-      <div>
-        <h2>Choose Pace when</h2>
-        <p id="fit">{entry.fit}</p>
-      </div>
     </section>
 
     <section class="sp-section" id="questions">

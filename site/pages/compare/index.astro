@@ -1,7 +1,8 @@
 ---
-// ABOUTME: The comparison page: Pace and every alternative from site/data/compare.ts in one table, each row a link
-// ABOUTME: to the page that compares the two feature by feature and says when the other one is the better choice.
+// ABOUTME: The comparison page: Pace and every alternative from site/data/compare.ts in one table drawn as cards,
+// ABOUTME: each a link to the page that compares the two feature by feature and says when the other is the better choice.
 import Closing from '../../components/Closing.astro';
+import Mark from '../../components/Mark.astro';
 import { alternatives, features } from '../../data/compare';
 import { CHECKED, longDate } from '../../data/site';
 import Base from '../../layouts/Base.astro';
@@ -16,7 +17,7 @@ const cell = (id: string) => features.find((feature) => feature.id === id)!.ours
       <p class="sp-lede">There are several good places to get skills and plugins for a coding agent. Each page here sets one beside Pace, feature by feature, from its maker's own pages, and says when it is the better choice.</p>
     </header>
     <section class="sp-section">
-      <table class="sp-compare" id="all">
+      <table class="sp-versus" id="all">
         <thead>
           <tr>
             <th scope="col"><span class="sp-sr">Name</span></th>
@@ -26,13 +27,13 @@ const cell = (id: string) => features.find((feature) => feature.id === id)!.ours
         </thead>
         <tbody>
           <tr data-alternative="pace">
-            <th scope="row">Pace</th>
+            <th scope="row"><span class="sp-pace"><Mark />Pace</span></th>
             <td data-name="Where it runs">{cell('runs')}</td>
             <td data-name="Roles beyond engineering">{cell('roles')}</td>
           </tr>
           {alternatives.map((other) => (
             <tr data-alternative={other.id}>
-              <th scope="row"><a href={other.path}>{other.name}</a></th>
+              <th scope="row"><a class="sp-versus-card" href={other.path}>{other.name}</a></th>
               <td data-name="Where it runs">{other.theirs.runs}</td>
               <td data-name="Roles beyond engineering">{other.theirs.roles}</td>
             </tr>

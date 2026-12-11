@@ -59,8 +59,8 @@ const { entry } = Astro.props;
 
     <section class="sp-section">
       <h2>Where to go next</h2>
-      <ul class="sp-links" id="related">
-        {entry.related.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      <ul class="sp-links sp-next" id="related">
+        {entry.related.map((link) => <li><a class="sp-next-card" href={link.href}>{link.label}</a></li>)}
       </ul>
     </section>
 

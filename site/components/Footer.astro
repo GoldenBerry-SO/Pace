@@ -25,9 +25,11 @@ const folded = groups.filter((group) => group.folded);
     <nav class="footer-nav" aria-label="All pages">
       <div class="footer-groups">
         {open.map((group) => (
-          <div class="footer-col">
+          <div class="footer-col" data-group={group.id}>
             <h4>{group.title}</h4>
-            {group.links.map((link) => <a href={link.path}>{link.label}</a>)}
+            <div class="footer-links">
+              {group.links.map((link) => <a href={link.path}>{link.label}</a>)}
+            </div>
           </div>
         ))}
       </div>
@@ -55,8 +57,8 @@ const folded = groups.filter((group) => group.folded);
 <style>
   .site-footer {
     max-width: var(--width-max);
-    margin: var(--spacing-3xl) auto 0;
-    padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-xl);
+    margin: var(--spacing-2xl) auto 0;
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
     border-top: 1px solid var(--color-mist);
     color: var(--color-ash);
     font-family: var(--font-mono);
@@ -65,7 +67,7 @@ const folded = groups.filter((group) => group.folded);
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--spacing-2xl);
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
     align-items: start;
   }
   .footer-mark-link {
@@ -75,18 +77,70 @@ const folded = groups.filter((group) => group.folded);
     width: 36px;
     height: 36px;
   }
+
+  /* Four columns sized by their longest link. The second row is Teams, its links in three columns that sit
+     under the first three, with About closing the row under Docs. */
   .footer-groups {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--spacing-lg);
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: var(--spacing-lg) var(--spacing-md);
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+    margin-bottom: 9px;
+    font-family: var(--font-mono);
+  }
+  .footer-links {
+    display: grid;
+    align-content: start;
+  }
+  .footer-col[data-group='teams'] {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+  }
+  .footer-col[data-group='teams'] h4 {
+    grid-column: 1 / -1;
+  }
+  .footer-col[data-group='teams'] .footer-links {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+  }
+  /* One rhythm for every link: the space between links is padding, so a link that wraps keeps its lines
+     together and stays the same distance from its neighbours. */
+  .footer-links a,
+  .footer-fold-links a {
+    padding: 5px 0;
+    color: var(--color-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+  .footer-links a:hover,
+  .footer-fold-links a:hover {
+    color: var(--color-forest);
+  }
+
+  .footer-nav > .footer-fold:first-of-type {
+    margin-top: var(--spacing-lg);
   }
   .footer-fold {
-    margin-top: var(--spacing-md);
-    padding-top: var(--spacing-sm);
     border-top: 1px solid var(--color-mist);
   }
   .footer-fold summary {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     min-height: 44px;
     font-size: 11px;
@@ -118,45 +172,8 @@ const folded = groups.filter((group) => group.folded);
   .footer-fold-links {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 10px var(--spacing-md);
-    padding: 6px 0 var(--spacing-sm);
-  }
-  .footer-fold-links a {
-    color: var(--color-ink);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-    transition: color var(--duration-fast) var(--ease-out-quart);
-  }
-  .footer-fold-links a:hover {
-    color: var(--color-forest);
-  }
-  .footer-col {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 12.5px;
-    letter-spacing: 0.02em;
-  }
-  .footer-col h4 {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ash);
-    margin-bottom: 6px;
-    font-family: var(--font-mono);
-  }
-  .footer-col a {
-    color: var(--color-ink);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 12px;
-    transition: color var(--duration-fast) var(--ease-out-quart);
-  }
-  .footer-col a:hover {
-    color: var(--color-forest);
+    column-gap: var(--spacing-md);
+    padding: 0 0 var(--spacing-sm);
   }
   .footer-credit {
     display: flex;
@@ -177,13 +194,72 @@ const folded = groups.filter((group) => group.folded);
     color: var(--color-forest);
     border-color: var(--color-forest);
   }
-  @media (max-width: 720px) {
+
+  /* Three even columns with the mark above them: Teams takes two, Docs and About share the third. */
+  @media (max-width: 1180px) {
     .footer-inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--spacing-lg);
     }
     .footer-groups {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-content: stretch;
+    }
+    .footer-col[data-group='teams'] {
+      grid-column: 1 / span 2;
+      grid-row: 2 / span 2;
+    }
+    .footer-col[data-group='teams'] .footer-links {
+      grid-template-rows: repeat(7, auto);
+    }
+    .footer-col[data-group='docs'] {
+      grid-column: 3;
+      grid-row: 2;
+    }
+    .footer-col[data-group='about'] {
+      grid-column: 3;
+      grid-row: 3;
+    }
+  }
+  /* Two columns on a phone, every link a full touch target. The groups with short links sit in pairs, Pace
+     beside Docs and Compare beside About; Guides and Teams take the whole row. */
+  @media (max-width: 720px) {
+    .site-footer {
+      padding-inline: var(--spacing-md);
+    }
+    .footer-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-md);
+    }
+    .footer-col[data-group='product'] {
+      grid-area: 1 / 1;
+    }
+    .footer-col[data-group='docs'] {
+      grid-area: 1 / 2;
+    }
+    .footer-col[data-group='guides'] {
+      grid-area: 2 / 1 / auto / -1;
+    }
+    .footer-col[data-group='compare'] {
+      grid-area: 3 / 1;
+    }
+    .footer-col[data-group='about'] {
+      grid-area: 3 / 2;
+    }
+    .footer-col[data-group='teams'] {
+      grid-area: 4 / 1 / auto / -1;
+    }
+    .footer-col h4 {
+      margin-bottom: 0;
+    }
+    .footer-links a,
+    .footer-fold-links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .footer-fold-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .footer-credit {
       flex-direction: column;

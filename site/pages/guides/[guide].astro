@@ -3,6 +3,7 @@
 // ABOUTME: maker's page as the source, then the same job in Pace, its close-up where one exists, and the install.
 import Closing from '../../components/Closing.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
 import InstallFilm from '../../components/films/InstallFilm.astro';
 import StackFilm from '../../components/films/StackFilm.astro';
 import { company } from '../../data/company';
@@ -63,8 +64,8 @@ const article = {
       ))}
     </section>
 
-    <section class="sp-section" id="ours">
-      <h2>With Pace</h2>
+    <section class="sp-section sp-ours" id="ours">
+      <h2><Mark />With Pace</h2>
       <p>{entry.ours.intro}</p>
       {entry.ours.film && (
         <div class="sp-film">

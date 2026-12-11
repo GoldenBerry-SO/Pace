@@ -462,6 +462,9 @@ const teamLower = team.name.toLowerCase();
     min-width: 0;
   }
   @media (max-width: 720px) {
+    .team-install-cta {
+      padding: var(--spacing-md);
+    }
     .team-install-grid {
       grid-template-columns: 1fr;
     }
@@ -548,12 +551,15 @@ const teamLower = team.name.toLowerCase();
     margin: 0 0 var(--spacing-sm) 0;
     line-height: 1.5;
   }
+  /* The command wraps between its words so all of it is on screen; the block scrolls only for one long word. */
   .team-install-pre code {
     background: transparent;
     border: 0;
     padding: 0;
     color: inherit;
-    word-break: break-all;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
   }
   .team-install-aside {
     font-size: var(--fs-xs);

@@ -35,13 +35,13 @@ export interface PageEntry {
   updated?: string;
 }
 
-/** The footer's columns, in order. The long catalog groups fold away until opened. */
+/** The footer's columns, in the order they are read: four across, then Teams with About beside it. The long catalog groups fold away until opened. */
 export const footerGroups: { id: FooterGroup; title: string; folded?: boolean }[] = [
   { id: 'product', title: 'Pace' },
   { id: 'guides', title: 'Guides' },
   { id: 'compare', title: 'Compare' },
-  { id: 'teams', title: 'Teams' },
   { id: 'docs', title: 'Docs' },
+  { id: 'teams', title: 'Teams' },
   { id: 'about', title: 'About' },
   { id: 'cookbook', title: 'Cookbook', folded: true },
   { id: 'plugins', title: 'Plugins', folded: true },
