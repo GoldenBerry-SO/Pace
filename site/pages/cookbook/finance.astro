@@ -4,14 +4,11 @@ import PromptBlock from '../../components/PromptBlock.astro';
 ---
 
 <Base
-  title="Finance cookbook · Pace"
-  description="Finance recipes for the Pace marketplace. Month-end as a workflow. Variance you have to explain, surfaced before the CFO asks. Vendor contract triage that respects the playbook."
   activeNav="cookbook"
-  canonicalPath="/cookbook/finance"
 >
   <article class="usecases-page">
     <header class="usecases-team-page-head">
-      <a class="usecases-back-link" href="/cookbook">&larr; All cookbooks</a>
+      <a class="usecases-back-link" href="/cookbook/">&larr; All cookbooks</a>
       <span class="usecases-eyebrow">Finance cookbook</span>
       <h1>Finance</h1>
       <p class="usecases-team-page-tagline">Month-end as a workflow. Variance you have to explain, surfaced before the CFO asks. Vendor contract triage that respects the playbook.</p>
@@ -69,7 +66,7 @@ import PromptBlock from '../../components/PromptBlock.astro';
   4. journal-entry-prep for any accruals or
      reclasses the variance analysis surfaces.
 
-Use plan mode for the journal entries : do NOT post
+Use plan mode for the journal entries: do NOT post
 anything to the GL automatically. The controller will
 review and approve each entry. Post a close-progress
 summary to #finance-close.`} />
@@ -93,7 +90,7 @@ summary to #finance-close.`} />
           <div><dt>Skills</dt><dd><code>variance-analysis</code></dd></div>
           <div><dt>Features</dt><dd>Routines (cloud schedule), warehouse connector, threshold alerting, Slack DM to the CFO's prep channel</dd></div>
         </dl>
-        <p>Every nightly close, the variance skill compares actuals vs plan, flags anything > 5% deviation, drafts the why, and DMs the CFO's prep channel by 7am. The morning standup starts with answers, not surprises.</p>
+        <p>Every nightly close, the variance skill compares actuals vs plan, flags anything > 5% deviation, drafts the why, and DMs the CFO's prep channel by 7am. The morning standup starts with answers.</p>
               <div class="usecase-setup">
 
                 <h4 class="usecase-setup-title">How to set it up</h4>

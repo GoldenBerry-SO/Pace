@@ -31,6 +31,10 @@ Thumbs.db
 # Cloudflare
 .wrangler/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Build artifacts written to site/public/ so Astro copies them to build/
 site/public/_data/
 site/public/_headers

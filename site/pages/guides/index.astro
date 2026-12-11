@@ -1,0 +1,29 @@
+---
+// ABOUTME: The guides page: every guide from site/data/guides.ts with what it covers, each a link to its own page.
+// ABOUTME: A guide shows the ways that need nothing new before it shows the job in Pace.
+import Closing from '../../components/Closing.astro';
+import { guides } from '../../data/guides';
+import Base from '../../layouts/Base.astro';
+import '../../styles/search.css';
+---
+<Base activeNav="guides">
+  <article class="sp-page">
+    <header class="sp-header">
+      <h1>Guides</h1>
+      <p class="sp-lede">How to do a job with the tools you already have, following each maker's own documentation, and then how the same job looks with a Pace plugin.</p>
+    </header>
+    <section class="sp-section">
+      <ul class="sp-rows" id="all">
+        {guides.map((guide) => (
+          <li>
+            <a class="sp-row-card" href={guide.path}>
+              <strong>{guide.heading}</strong>
+              <span>{guide.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <Closing />
+  </article>
+</Base>

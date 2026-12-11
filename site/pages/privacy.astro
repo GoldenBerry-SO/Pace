@@ -1,25 +1,24 @@
 ---
+// ABOUTME: The privacy page: what the website collects, what the CLI sends and where connector traffic goes.
+// ABOUTME: The CLI's requests are the ones in cli/bin/commands; the company details come from site/data/company.ts.
 import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
 ---
 
-<Base
-  title="Privacy · Pace"
-  description="How Pace handles data: what the site collects, what the CLI does, what flows through MCP connectors, what doesn't."
-  canonicalPath="/privacy"
->
+<Base>
   <article class="privacy-page">
     <header class="privacy-header">
       <span class="privacy-eyebrow">Legal</span>
       <h1>Privacy</h1>
       <p class="privacy-lede">
-        Plain-English. The short version: Pace is software you install in your own AI harness; nothing about your work flows through pace.tools. The longer version is below.
+        In plain English. The short version: Pace is software you install in your own AI harness, and your work stays between that harness and the tools you connect. The longer version is below.
       </p>
     </header>
 
     <section class="privacy-section">
       <h2>The website (pace.tools)</h2>
       <p>
-        pace.tools is a static site hosted on Cloudflare Pages. It serves marketing pages, documentation, and the marketplace catalog (<code>/.claude-plugin/marketplace.json</code>). The site does not set tracking cookies, run analytics, or fingerprint visitors.
+        pace.tools is a static site hosted on Cloudflare Pages. It serves marketing pages, documentation, and the marketplace catalog (<code>/.claude-plugin/marketplace.json</code>). The site sets no tracking cookies, runs no analytics and fingerprints nobody. Its fonts, scripts and images come from pace.tools itself, so opening a page sends no request to another company.
       </p>
       <p>
         Cloudflare may collect standard web-request logs (IP, user agent, request path) for security and operational purposes. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> for what they retain and for how long.
@@ -35,8 +34,10 @@ import Base from '../layouts/Base.astro';
         Network traffic from the CLI:
       </p>
       <ul>
-        <li><strong>pace.tools/api/commands</strong>, read-only HTTPS GET for the plugin catalog. No request body, no cookies.</li>
+        <li><strong>pace.tools</strong>, a read-only HTTPS GET for the plugin catalog when you run <code>list</code>, <code>teams</code> or <code>install</code>: <code>/api/marketplace</code> first, then <code>/.claude-plugin/marketplace.json</code>. No request body, no cookies.</li>
+        <li><strong>raw.githubusercontent.com</strong>, for the same catalog file, when pace.tools does not answer.</li>
         <li><strong>github.com</strong>, when <code>claude plugin marketplace add GoldenBerry-SO/Pace</code> clones the marketplace repo.</li>
+        <li><strong>codeload.github.com</strong>, when <code>npx pace-tools copilot</code> downloads the repository to copy the Copilot kit from it.</li>
         <li><strong>registry.npmjs.org</strong>, if <code>npx</code> downloads the package fresh.</li>
       </ul>
     </section>
@@ -50,7 +51,7 @@ import Base from '../layouts/Base.astro';
         <li>You install a plugin (locally or via Cowork). The plugin files live on your machine inside Claude Code or Cowork's plugin directory.</li>
         <li>The plugin declares MCP connectors in its <code>.mcp.json</code> (Slack, HubSpot, Snowflake, etc.).</li>
         <li>The first time a skill needs a connector, your AI harness (Claude Code / Cowork) opens an OAuth flow with the vendor (Slack, HubSpot, etc.). You sign in on the vendor's site; the vendor issues a token; your harness stores the token locally.</li>
-        <li>When a skill runs, MCP calls go directly from your harness to the vendor's MCP server. <strong>Pace's servers are not in this path.</strong> See <a href="/docs/connectors">how connectors work</a> for the full picture.</li>
+        <li>When a skill runs, MCP calls go directly from your harness to the vendor's MCP server. <strong>Pace's servers are not in this path.</strong> See <a href="/docs/connectors/">how connectors work</a> for the full picture.</li>
       </ol>
       <p>
         Anthropic Routines (cloud-scheduled jobs) run on Anthropic-managed infrastructure. When a Routine fires, it executes as a Claude Code session on Anthropic's cloud; MCP calls in that session route through Anthropic's network to the vendor's MCP server. Anthropic's privacy policy applies. See <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a> and <a href="https://code.claude.com/docs/en/routines">Routines documentation</a>.
@@ -74,10 +75,13 @@ import Base from '../layouts/Base.astro';
     <section class="privacy-section">
       <h2>Questions, requests, deletions</h2>
       <p>
-        Pace does not maintain user records, so there is nothing to request deletion of. For everything else : clarifications, security disclosures, GDPR queries about the static site logs Cloudflare holds : email <a href="mailto:hello@goldenberry.so">hello@goldenberry.so</a> or open an issue at <a href="https://github.com/GoldenBerry-SO/Pace/issues">github.com/GoldenBerry-SO/Pace</a>.
+        Pace keeps no user records, so there is nothing to request deletion of. For everything else (clarifications, security disclosures, GDPR queries about the static site logs Cloudflare holds), email <a href={`mailto:${company.email}`}>{company.email}</a> or open an issue at <a href="https://github.com/GoldenBerry-SO/Pace/issues">github.com/GoldenBerry-SO/Pace</a>.
+      </p>
+      <p>
+        pace.tools is run by {company.name}, {company.address.join(', ')}. The <a href="/imprint/">imprint</a> has the full company details.
       </p>
       <p class="privacy-section-meta">
-        See also: <a href="/security">Security</a> for our security posture and disclosure process.
+        See also: <a href="/security/">Security</a> for our security posture and disclosure process, and the <a href="/imprint/">imprint</a>.
       </p>
     </section>
   </article>

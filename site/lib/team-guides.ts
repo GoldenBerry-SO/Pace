@@ -400,7 +400,7 @@ export const TEAM_GUIDES: TeamGuide[] = [
       url: 'https://impeccable.style/docs',
       cta: 'Read the impeccable docs',
       reason:
-        "Impeccable is the frontend-craft counterpart to Pace. 23 sub-commands focused entirely on the design work that ships in actual UI code — typography, color, layout, motion, a11y — plus ~50 anti-pattern detection rules and a multi-harness install (Claude Code, Cursor, Gemini, Codex, and more).",
+        "Impeccable is the frontend-craft counterpart to Pace. Its sub-commands focus entirely on the design work that ships in actual UI code (typography, color, layout, motion, a11y), with anti-pattern detection rules and a multi-harness install (Claude Code, Cursor, Gemini, Codex, and more).",
     },
     plugins: [],
     connectors: [],

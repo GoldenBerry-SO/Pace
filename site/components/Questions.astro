@@ -1,0 +1,17 @@
+---
+// ABOUTME: A list of questions with their answers open, as the questions page, the harness pages and the
+// ABOUTME: comparisons show them: a rule above each, the question as a heading, the answer, one link onward.
+interface Props {
+  questions: { id?: string; question: string; answer: string; more?: { href: string; label: string } }[];
+}
+const { questions } = Astro.props;
+---
+<div class="sp-questions">
+  {questions.map((entry) => (
+    <div id={entry.id} class="sp-question">
+      <h3>{entry.question}</h3>
+      <p>{entry.answer}</p>
+      {entry.more && <a class="sp-more" href={entry.more.href}>{entry.more.label} &rarr;</a>}
+    </div>
+  ))}
+</div>

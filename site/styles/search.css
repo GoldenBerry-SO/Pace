@@ -1,0 +1,425 @@
+/*
+ * ABOUTME: The shared look of the pages that answer a search: the questions page, the harness pages, the guides
+ * ABOUTME: and the comparisons. Built from the site's own tokens, in the shape of the privacy and security pages.
+ */
+
+.sp-page {
+  max-width: var(--width-content);
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-2xl);
+}
+.sp-crumbs {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.sp-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.sp-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-mist);
+}
+.sp-header h1 {
+  font-size: clamp(2.25rem, 5.4vw, var(--fs-3xl));
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: var(--spacing-md);
+}
+.sp-lede {
+  font-size: var(--fs-md);
+  color: var(--color-charcoal);
+  line-height: 1.55;
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+.sp-needs {
+  margin-top: var(--spacing-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-ash);
+}
+.sp-section {
+  margin-bottom: var(--spacing-xl);
+}
+.sp-section > h2 {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: var(--spacing-md);
+}
+.sp-section p,
+.sp-section li {
+  font-size: var(--fs-base);
+  color: var(--color-charcoal);
+  line-height: 1.65;
+  max-width: 70ch;
+}
+.sp-section > p {
+  margin-bottom: var(--spacing-sm);
+}
+.sp-list {
+  padding-left: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-list li::marker {
+  color: var(--color-forest);
+}
+
+/* Numbered steps: the order carries meaning, so each one shows its number. */
+.sp-steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.sp-steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-mist);
+  max-width: none;
+}
+.sp-steps > li::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sp-steps h3 {
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
+  margin: 1px 0 6px;
+}
+.sp-page code.sp-code {
+  display: block;
+  border: 0;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: oklch(18% 0.015 150);
+  color: oklch(92% 0.005 150);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* A way that needs nothing new: its title, its steps, the maker's page it follows. */
+.sp-way {
+  padding: var(--spacing-md) 0 var(--spacing-sm);
+  border-top: 1px solid var(--color-mist);
+}
+.sp-way h3 {
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.sp-way ol {
+  padding-left: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-way ol li::marker {
+  color: var(--color-forest);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.sp-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}
+.sp-film {
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+.sp-note {
+  font-size: var(--fs-sm);
+  color: var(--color-ash);
+  line-height: 1.6;
+}
+.sp-note time {
+  color: var(--color-charcoal);
+}
+
+/* Questions with their answers open. */
+.sp-questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-lg);
+}
+.sp-question {
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-mist);
+  scroll-margin-top: 96px;
+}
+.sp-question h3 {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.sp-question p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.sp-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}
+
+/* Link lists: related pages and sources. */
+.sp-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-md);
+}
+.sp-links li {
+  max-width: none;
+}
+.sp-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}
+.sp-sources h2 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+  margin-bottom: 2px;
+}
+
+/* The comparison table. */
+.sp-compare {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.sp-compare :is(th, td) {
+  padding: 13px 16px 13px 0;
+  border-top: 1px solid var(--color-mist);
+  vertical-align: top;
+}
+.sp-compare thead th {
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+.sp-compare tbody th {
+  width: 26%;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.sp-compare td {
+  width: 37%;
+  color: var(--color-charcoal);
+  overflow-wrap: anywhere;
+}
+.sp-compare td:first-of-type {
+  color: var(--color-ink);
+}
+.sp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+.sp-two h2 {
+  font-size: var(--fs-lg);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Hub rows: every guide, every comparison. */
+.sp-rows {
+  list-style: none;
+  padding: 0;
+}
+.sp-rows li {
+  max-width: none;
+  border-top: 1px solid var(--color-mist);
+}
+.sp-row-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px var(--spacing-md);
+  align-items: baseline;
+  padding: var(--spacing-md) 0;
+  color: var(--color-ink);
+}
+.sp-row-card strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sp-row-card span {
+  grid-column: 1;
+  font-size: var(--fs-sm);
+  color: var(--color-charcoal);
+  line-height: 1.55;
+  max-width: 68ch;
+}
+.sp-row-card::after {
+  content: '\2192';
+  grid-row: 1;
+  grid-column: 2;
+  font-family: var(--font-mono);
+  color: var(--color-forest);
+  transition: transform var(--duration-base) var(--ease-out-quart);
+}
+.sp-row-card:hover::after {
+  transform: translateX(4px);
+}
+
+/* The way out of every search page: install, or read the catalog. */
+.sp-closing {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-mist);
+  border-radius: 10px;
+  background: var(--color-paper-elev);
+}
+.sp-closing h2 {
+  font-size: var(--fs-lg);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.sp-closing p {
+  font-size: var(--fs-sm);
+  color: var(--color-charcoal);
+  max-width: 60ch;
+}
+.sp-closing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--spacing-md);
+}
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: background var(--duration-base) var(--ease-out-quart), color var(--duration-base) var(--ease-out-quart);
+}
+.sp-btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.sp-btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.sp-btn-primary:hover {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+}
+.sp-page code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--color-code-bg);
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--color-code-border);
+  color: var(--color-ink);
+}
+
+@media (max-width: 720px) {
+  .sp-page {
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+  }
+  .sp-questions,
+  .sp-two {
+    grid-template-columns: 1fr;
+  }
+  /* Each feature becomes a block, with the two names under it. */
+  .sp-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sp-compare :is(tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  .sp-compare tbody tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--color-mist);
+  }
+  .sp-compare tbody :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .sp-compare td {
+    margin-top: 8px;
+  }
+  .sp-compare td::before {
+    content: attr(data-name);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+}

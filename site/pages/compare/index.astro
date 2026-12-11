@@ -1,0 +1,46 @@
+---
+// ABOUTME: The comparison page: Pace and every alternative from site/data/compare.ts in one table, each row a link
+// ABOUTME: to the page that compares the two feature by feature and says when the other one is the better choice.
+import Closing from '../../components/Closing.astro';
+import { alternatives, features } from '../../data/compare';
+import { CHECKED, longDate } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import '../../styles/search.css';
+
+const cell = (id: string) => features.find((feature) => feature.id === id)!.ours;
+---
+<Base activeNav="compare">
+  <article class="sp-page">
+    <header class="sp-header">
+      <h1>Pace and the alternatives</h1>
+      <p class="sp-lede">There are several good places to get skills and plugins for a coding agent. Each page here sets one beside Pace, feature by feature, from its maker's own pages, and says when it is the better choice.</p>
+    </header>
+    <section class="sp-section">
+      <table class="sp-compare" id="all">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sp-sr">Name</span></th>
+            <th scope="col">Where it runs</th>
+            <th scope="col">Roles beyond engineering</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-alternative="pace">
+            <th scope="row">Pace</th>
+            <td data-name="Where it runs">{cell('runs')}</td>
+            <td data-name="Roles beyond engineering">{cell('roles')}</td>
+          </tr>
+          {alternatives.map((other) => (
+            <tr data-alternative={other.id}>
+              <th scope="row"><a href={other.path}>{other.name}</a></th>
+              <td data-name="Where it runs">{other.theirs.runs}</td>
+              <td data-name="Roles beyond engineering">{other.theirs.roles}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="sp-note">Each alternative as its maker describes it, read on <time datetime={CHECKED}>{longDate(CHECKED)}</time>. “Not stated” means the maker's pages say nothing either way.</p>
+    </section>
+    <Closing />
+  </article>
+</Base>

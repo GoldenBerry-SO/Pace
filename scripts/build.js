@@ -149,12 +149,13 @@ function validateProse(rootDir) {
   const targets = [
     'site/components',
     'site/content',
+    'site/data',
     'site/layouts',
     'site/pages',
     'README.md',
     'README.npm.md',
   ];
-  const extensions = new Set(['.html', '.md', '.js', '.mjs', '.css', '.astro']);
+  const extensions = new Set(['.html', '.md', '.js', '.mjs', '.css', '.astro', '.ts']);
   const emDashPatterns = [/—/g, /&mdash;/gi, /&#8212;/gi, /&#x2014;/gi];
   // Phrase rules: { re, rationale }. Add to STYLE.md when adding here.
   const phraseRules = [
@@ -507,9 +508,16 @@ function copyDistToBuild(distDir, buildDir) {
  */
 function generateCFConfig(buildDir) {
   // _headers: security + cache headers
+  // The policy: the site's own scripts (every script is an external file, astro.config.mjs), styles from the
+  // site and inline (components set them as attributes), fonts and images from the site, and no frame around any
+  // page. JSON-LD blocks are data, which the policy does not run. HSTS is a day for now; a longer age with
+  // includeSubDomains once every host of the zone is known to serve HTTPS.
   const headers = `/*
+  Strict-Transport-Security: max-age=86400
   X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 # Agent discovery: advertise machine-readable entry points via Link headers (RFC 8288).
 # Points crawlers/agents at the agent-skills index, api-catalog, marketplace, and docs.
@@ -517,7 +525,7 @@ function generateCFConfig(buildDir) {
   Link: </.well-known/agent-skills/index.json>; rel="https://schemas.agentskills.io/discovery/0.2.0/rel"; type="application/json"
   Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"
   Link: </.claude-plugin/marketplace.json>; rel="service-desc"; type="application/json"
-  Link: </docs>; rel="service-doc"; type="text/html"
+  Link: </docs/>; rel="service-doc"; type="text/html"
 
 # RFC 9727 api-catalog file has no extension; force the correct content type.
 /.well-known/api-catalog
@@ -581,11 +589,15 @@ function generateCFConfig(buildDir) {
 /api/command-source/:id /_data/api/command-source/:id.json 200
 
 # Legacy URL redirects (renamed sections)
-/tutorials /cookbook 301
-/tutorials/ /cookbook 301
-/tutorials/* /cookbook 301
-/use-cases /cookbook 301
-/use-cases/* /cookbook 301
+/tutorials /cookbook/ 301
+/tutorials/ /cookbook/ 301
+/tutorials/* /cookbook/ 301
+/use-cases /cookbook/ 301
+/use-cases/* /cookbook/ 301
+
+# The sitemap's address before the site wrote its own
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
 `;
   fs.writeFileSync(path.join(buildDir, '_redirects'), redirects);
 

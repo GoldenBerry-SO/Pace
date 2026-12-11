@@ -4,10 +4,7 @@ import { DOCS_SIDEBAR } from '../../lib/sidebar-data';
 ---
 
 <SubPage
-  title="Docs · Pace"
-  description="Pace documentation: how the pieces fit together, how to install plugins for your team in Cowork or Claude Code, how MCP connectors authorize, and how to customize commands for your company."
   activeNav="docs"
-  canonicalPath="/docs"
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -82,7 +79,7 @@ claude plugin install data@pace
 claude plugin install marketing@pace
 claude plugin install finance@pace
 claude plugin install legal@pace
-<span class="docs-comment"># … 43 more available; see /plugins for the full catalog</span></code></pre>
+<span class="docs-comment"># … and the rest; see /plugins/ for the full catalog</span></code></pre>
 
       <h3>Or use the Pace CLI</h3>
       <p>The <code>pace-tools</code> CLI wraps <code>claude plugin</code> with marketplace auto-registration and multi-plugin install:</p>
@@ -95,7 +92,7 @@ npx pace-tools teams     <span class="docs-comment"># per-role starter sets</spa
       <p>Teams on Copilot get the engineering skills as slash commands in Copilot chat, plus a reviewer agent, without Claude Code:</p>
       <pre class="docs-pre"><code>curl -fsSL https://raw.githubusercontent.com/GoldenBerry-SO/Pace/main/copilot/install.sh | sh
 npx pace-tools copilot      <span class="docs-comment"># the same, via npm</span></code></pre>
-      <p>The guide is at <a href="/docs/copilot">Pace for GitHub Copilot</a>.</p>
+      <p>The guide is at <a href="/docs/copilot/">Pace for GitHub Copilot</a>.</p>
 
       <h3>From-repo install for development</h3>
       <p>If you're contributing to Pace itself, clone the repo and use <code>--copy</code> to install from your local working tree:</p>
@@ -186,10 +183,10 @@ npx skills add . --copy</code></pre>
     <section class="docs-section" id="impeccable">
       <h2>Impeccable (design)</h2>
 
-      <p>For frontend code design (the actual CSS, typography, color, layout, motion of a UI), Pace defers to <a href="https://impeccable.style">impeccable</a>. It's a separate Apache 2.0 skill kit with its own router (<code>/impeccable</code>), authored by Paul Bakaus, with 23 sub-commands covering the visual + interaction craft of shipping UI code.</p>
+      <p>For frontend code design (the actual CSS, typography, color, layout, motion of a UI), Pace defers to <a href="https://impeccable.style">impeccable</a>. It's a separate Apache 2.0 skill kit with its own router (<code>/impeccable</code>), authored by Paul Bakaus, with sub-commands covering the visual + interaction craft of shipping UI code.</p>
 
       <h3>What impeccable covers</h3>
-      <p>One router, 23 sub-commands grouped by the work they do:</p>
+      <p>One router, with sub-commands grouped by the work they do:</p>
       <ul>
         <li><strong>Audit + fix:</strong> <code>audit</code>, <code>polish</code>, <code>critique</code>, <code>quieter</code>, <code>bolder</code></li>
         <li><strong>Visual craft:</strong> <code>typeset</code>, <code>colorize</code>, <code>layout</code>, <code>animate</code>, <code>delight</code></li>
@@ -215,7 +212,7 @@ npx skills add . --copy</code></pre>
       <p>Pace's site, build system, multi-harness install machinery, and editorial bar are all forked from impeccable. The two projects share a maintainer ethos (Apache 2.0, multi-harness, ~no-Tailwind, plain CSS, evergreen prose) but ship independently with separate release cadences. See <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/NOTICE.md">NOTICE.md</a> for full attribution.</p>
 
       <h3>See it in action</h3>
-      <p>The <a href="/cookbook#design">Cookbook</a> has a Design section with three concrete workflows that pair Pace with impeccable: per-PR design audit on frontend repos, polish pass on a feature branch before merging, and cross-tool design-system sync between Pace's <code>/design</code> and impeccable's token-aware sub-commands.</p>
+      <p>The <a href="/cookbook/#design">Cookbook</a> has a Design section with three concrete workflows that pair Pace with impeccable: per-PR design audit on frontend repos, polish pass on a feature branch before merging, and cross-tool design-system sync between Pace's <code>/design</code> and impeccable's token-aware sub-commands.</p>
     </section>
 
     <section class="docs-section" id="authoring">

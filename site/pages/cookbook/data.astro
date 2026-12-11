@@ -4,14 +4,11 @@ import PromptBlock from '../../components/PromptBlock.astro';
 ---
 
 <Base
-  title="Data cookbook · Pace"
-  description="Data recipes for the Pace marketplace. Validated SQL against your real warehouse. Stakeholder-ready charts. Weekly metric anomalies surfaced for you."
   activeNav="cookbook"
-  canonicalPath="/cookbook/data"
 >
   <article class="usecases-page">
     <header class="usecases-team-page-head">
-      <a class="usecases-back-link" href="/cookbook">&larr; All cookbooks</a>
+      <a class="usecases-back-link" href="/cookbook/">&larr; All cookbooks</a>
       <span class="usecases-eyebrow">Data cookbook</span>
       <h1>Data</h1>
       <p class="usecases-team-page-tagline">Validated SQL against your real warehouse. Stakeholder-ready charts. Weekly metric anomalies surfaced for you.</p>
@@ -21,7 +18,7 @@ import PromptBlock from '../../components/PromptBlock.astro';
 <article class="usecase-card usecase-card-marquee">
         <span class="usecase-card-badge">Marquee recipe</span>
         <h3>Weekly metric anomaly digest, Mondays at 7am</h3>
-        <p class="usecase-outcome">Anomalies caught the morning they happen, not three sprints late.</p>
+        <p class="usecase-outcome">Anomalies caught the morning they happen.</p>
         <dl class="usecase-meta">
           <div><dt>Trigger</dt><dd>Routine, schedule, weekly Monday 07:00</dd></div>
           <div><dt>Skills</dt><dd><code>statistical-analysis</code>, <code>write-query</code></dd></div>
@@ -46,7 +43,7 @@ import PromptBlock from '../../components/PromptBlock.astro';
               <span class="usecase-step-num">2</span>
               <div class="usecase-step-body">
                 <h5>Authorize your warehouse + Slack</h5>
-                <p>Snowflake / Databricks / BigQuery use Custom URL authorization : provide your account's MCP endpoint the first time Claude asks. Slack is OAuth.</p>
+                <p>Snowflake / Databricks / BigQuery use Custom URL authorization: provide your account's MCP endpoint the first time Claude asks. Slack is OAuth.</p>
               </div>
             </li>
             <li class="usecase-step">

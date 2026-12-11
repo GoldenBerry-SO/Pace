@@ -1,0 +1,24 @@
+---
+// ABOUTME: The questions page: every answer from site/data/faq.ts, open on the page and grouped by topic, with
+// ABOUTME: the same words handed to search engines as FAQPage data.
+import Closing from '../components/Closing.astro';
+import Questions from '../components/Questions.astro';
+import { faqPage, topics } from '../data/faq';
+import Base from '../layouts/Base.astro';
+import '../styles/search.css';
+---
+<Base jsonLd={faqPage(topics.flatMap((topic) => topic.questions))}>
+  <article class="sp-page">
+    <header class="sp-header">
+      <h1>Questions and answers</h1>
+      <p class="sp-lede">What Pace is, what it costs, where it runs and what happens to your data. For setup problems, the <a href="/docs/install/">install guide</a> goes step by step.</p>
+    </header>
+    {topics.map((topic) => (
+      <section class="sp-section" id={`topic-${topic.id}`}>
+        <h2>{topic.title}</h2>
+        <Questions questions={topic.questions} />
+      </section>
+    ))}
+    <Closing />
+  </article>
+</Base>

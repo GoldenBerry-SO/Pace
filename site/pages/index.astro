@@ -1,50 +1,11 @@
 ---
+// ABOUTME: The home page: what Pace is, what it costs and where it runs, then the install paths, the teams, the
+// ABOUTME: catalog, the changelog and the questions its own sections leave open.
 import Base from '../layouts/Base.astro';
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Pace',
-    url: 'https://pace.tools',
-    logo: 'https://pace.tools/og-image.svg',
-    description: 'AI specialists for every role at your company. Sales preps calls, engineers ship PRs, finance closes the month, marketing ships campaigns. Open source, Apache 2.0.',
-    sameAs: ['https://github.com/GoldenBerry-SO/Pace'],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Pace',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS, Linux, Windows',
-    description: 'Pace gives every team at your company an AI specialist tuned to their work and connected to their real tools. 50 plugins across sales, marketing, engineering, data, product, finance, legal, ops, HR, customer support, and more. Connects through MCP to Slack, HubSpot, Snowflake, Notion, Linear, and dozens of others. Works with Cowork (desktop) and Claude Code (CLI). Apache 2.0, open source.',
-    url: 'https://pace.tools',
-    license: 'https://www.apache.org/licenses/LICENSE-2.0',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    softwareVersion: '0.2.0',
-    aggregateRating: undefined,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Pace',
-    url: 'https://pace.tools',
-    publisher: { '@type': 'Organization', name: 'GoldenBerry Software' },
-  },
-];
+import { homeQuestions } from '../data/faq';
 ---
 
-<Base
-  title="Pace: AI specialists for every role at your company"
-  description="Pace gives every team an AI specialist tuned to their work. Sales preps calls, engineers ship PRs, finance closes the month, marketing ships campaigns. Connects to your real tools (HubSpot, Slack, Snowflake, Notion, Linear) through MCP. Open source, Apache 2.0."
-  activeNav="home"
-  canonicalPath="/"
-  jsonLd={jsonLd}
->
+<Base activeNav="home">
   <!-- ============================================
        HERO, single-column centered with horizon glow
        ============================================ -->
@@ -60,26 +21,24 @@ const jsonLd = [
       <p class="hero-supertitle">
         AI specialists for every role at your company.
       </p>
+      <p class="hero-facts" data-facts>
+        <strong>Free and open source</strong>, Apache 2.0. Installs in Claude Code and Cowork, one plugin per role.
+      </p>
       <p class="hero-subtitle">
         Sales prep their calls. Engineers review their PRs. Finance closes the month. Marketing ships campaigns. Each role gets Claude with the right skills loaded, connected to the tools they actually use, tuned to how your team works.
       </p>
       <div class="hero-cta-row">
-        <a href="/docs/install" class="cta cta-primary">Get started</a>
+        <a href="/docs/install/" class="cta cta-primary">Get started</a>
         <a href="mailto:hello@goldenberry.so" class="cta cta-secondary">Talk to us</a>
       </div>
     </div>
 
     <div class="hero-proof" aria-label="Works with" data-reveal>
       <span class="hero-proof-label">Works with</span>
-      <ul class="hero-proof-list" role="list">
-        <li>Claude Code</li>
-        <li>Cursor</li>
-        <li>Gemini CLI</li>
-        <li>Codex CLI</li>
-        <li>VS Code Copilot</li>
-        <li>Kiro</li>
-        <li>OpenCode</li>
-        <li>RovoDev</li>
+      <ul class="hero-proof-list" role="list" data-works-with>
+        <li><a class="hero-proof-link" href="/claude-code/">Claude Code</a></li>
+        <li><a class="hero-proof-link" href="/cowork/">Cowork</a></li>
+        <li><a class="hero-proof-link" href="/docs/copilot/">GitHub Copilot</a></li>
       </ul>
     </div>
   </section>
@@ -90,7 +49,6 @@ const jsonLd = [
   <section class="section install-paths" id="install-paths" aria-label="Install paths">
     <div class="install-paths-inner" data-reveal-stagger>
       <div class="install-card install-card-cowork">
-        <span class="install-card-label">Click to install</span>
         <h3>Cowork (desktop)</h3>
         <p>One link per plugin. Cowork opens and asks you to confirm. Pick the team you're on:</p>
         <ul class="install-quicklinks" role="list">
@@ -101,19 +59,18 @@ const jsonLd = [
           <li><a class="install-quicklink" href="https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace&plugin=finance" target="_blank" rel="noopener"><span>Install finance</span><span aria-hidden="true">&nearr;</span></a></li>
           <li><a class="install-quicklink" href="https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace&plugin=product-management" target="_blank" rel="noopener"><span>Install product</span><span aria-hidden="true">&nearr;</span></a></li>
         </ul>
-        <a class="install-card-cta" href="/plugins">See all 50 plugins &rarr;</a>
+        <a class="install-card-cta" href="/cowork/">Pace for Cowork &rarr;</a>
       </div>
       <div class="install-card install-card-terminal">
-        <span class="install-card-label">Run in terminal</span>
         <h3>Claude Code (CLI)</h3>
         <p>Three lines and you're in. Replace <code>sales</code> with whichever team you're on.</p>
         <div class="install-terminal">
           <pre class="terminal-body"><code><span class="prompt">$</span> claude plugin marketplace add GoldenBerry-SO/Pace
-<span class="muted">Registers 50 plugins.</span>
+<span class="muted">Registers the catalog.</span>
 <span class="prompt">$</span> claude plugin install sales@pace
 <span class="prompt">&gt;</span> Prep me for the Acme call.</code></pre>
         </div>
-        <a class="install-card-cta" href="/docs/install#claude-code">Full install docs &rarr;</a>
+        <a class="install-card-cta" href="/claude-code/">Pace for Claude Code &rarr;</a>
       </div>
     </div>
   </section>
@@ -124,26 +81,25 @@ const jsonLd = [
   <section class="section roles" id="roles" aria-labelledby="roles-title">
     <div class="roles-inner">
       <div class="roles-head" data-reveal>
-        <span class="roles-eyebrow">Who's it for</span>
-        <h2 class="roles-title" id="roles-title">Pick the team you're on.</h2>
+        <h2 class="roles-title" id="roles-title">Pick the team you're on</h2>
         <p class="roles-lede">
           Every role gets a starter set: the plugins to install, the workflows that fit a typical week, and one-click install in Cowork. Click your team to see the brief.
         </p>
       </div>
 
       <ul class="roles-grid" role="list" data-reveal-stagger>
-        <li><a class="role-card" href="/docs/teams/sales"><span class="role-card-name">Sales</span><span class="role-card-blurb">Prep calls, run pipeline reviews, draft outreach.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/marketing"><span class="role-card-name">Marketing</span><span class="role-card-blurb">Plan campaigns, draft content, enforce brand voice.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/engineering"><span class="role-card-name">Engineering</span><span class="role-card-blurb">Stacked-PR shipping, code review, diagnosis, TDD.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/data"><span class="role-card-name">Data</span><span class="role-card-blurb">SQL drafting, anomaly digests, dashboards.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/product"><span class="role-card-name">Product</span><span class="role-card-blurb">User-research synthesis, specs, competitive briefs.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/finance"><span class="role-card-name">Finance</span><span class="role-card-blurb">Month-end runbook, variance, journal entries.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/legal"><span class="role-card-name">Legal</span><span class="role-card-blurb">NDA triage, contract review, compliance.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/operations"><span class="role-card-name">Operations</span><span class="role-card-blurb">Cross-team digests, vendor review, runbooks.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/people"><span class="role-card-name">People</span><span class="role-card-blurb">Recruiting pipeline, interview prep, offer letters.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/customer-support"><span class="role-card-name">Customer Support</span><span class="role-card-blurb">Ticket triage, response drafts, escalation.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/productivity"><span class="role-card-name">Productivity</span><span class="role-card-blurb">Task management, daily updates, project memory.</span></a></li>
-        <li><a class="role-card" href="/docs/teams/design"><span class="role-card-name">Design</span><span class="role-card-blurb">Defers to impeccable for frontend craft.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/sales/"><span class="role-card-name">Sales</span><span class="role-card-blurb">Prep calls, run pipeline reviews, draft outreach.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/marketing/"><span class="role-card-name">Marketing</span><span class="role-card-blurb">Plan campaigns, draft content, enforce brand voice.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/engineering/"><span class="role-card-name">Engineering</span><span class="role-card-blurb">Stacked-PR shipping, code review, diagnosis, TDD.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/data/"><span class="role-card-name">Data</span><span class="role-card-blurb">SQL drafting, anomaly digests, dashboards.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/product/"><span class="role-card-name">Product</span><span class="role-card-blurb">User-research synthesis, specs, competitive briefs.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/finance/"><span class="role-card-name">Finance</span><span class="role-card-blurb">Month-end runbook, variance, journal entries.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/legal/"><span class="role-card-name">Legal</span><span class="role-card-blurb">NDA triage, contract review, compliance.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/operations/"><span class="role-card-name">Operations</span><span class="role-card-blurb">Cross-team digests, vendor review, runbooks.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/people/"><span class="role-card-name">People</span><span class="role-card-blurb">Recruiting pipeline, interview prep, offer letters.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/customer-support/"><span class="role-card-name">Customer Support</span><span class="role-card-blurb">Ticket triage, response drafts, escalation.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/productivity/"><span class="role-card-name">Productivity</span><span class="role-card-blurb">Task management, daily updates, project memory.</span></a></li>
+        <li><a class="role-card" href="/docs/teams/design/"><span class="role-card-name">Design</span><span class="role-card-blurb">Defers to impeccable for frontend craft.</span></a></li>
       </ul>
 
 
@@ -156,14 +112,13 @@ const jsonLd = [
   <section class="section eng-band" id="for-engineering" aria-label="Pace for engineering" data-reveal>
     <div class="eng-band-inner">
       <div class="eng-band-left">
-        <span class="eng-band-eyebrow">For engineering</span>
-        <h2 class="eng-band-title">A disciplined toolkit for shipping software.</h2>
+        <h2 class="eng-band-title">A disciplined toolkit for shipping software</h2>
         <p class="eng-band-lede">
-          Engineers get 34 engineering skills covering the full week: a stacked-PR workflow that gives shipping a shape (<code>spec</code> &rarr; <code>implement</code> &rarr; <code>review</code> &rarr; <code>topr</code> &rarr; <code>next</code>), plus careful-review, TDD, diagnose, security-review, and the rest.
+          Engineers get skills for the whole week: a stacked-PR workflow that gives shipping a shape (<code>spec</code> &rarr; <code>implement</code> &rarr; <code>review</code> &rarr; <code>topr</code> &rarr; <code>next</code>), plus careful-review, TDD, diagnose, security-review, and the rest.
         </p>
         <div class="eng-band-row">
-          <a class="cta cta-primary" href="/for-engineering">Pace for engineering</a>
-          <a class="cta cta-secondary" href="/cookbook/engineering">Engineering cookbook</a>
+          <a class="cta cta-primary" href="/for-engineering/">Pace for engineering</a>
+          <a class="cta cta-secondary" href="/cookbook/engineering/">Engineering cookbook</a>
         </div>
       </div>
       <aside class="eng-band-right" aria-hidden="true">
@@ -194,7 +149,6 @@ const jsonLd = [
        ============================================ -->
   <section class="section foundation" id="foundation">
     <div class="section-head" data-reveal>
-      <span class="section-number">01</span>
       <h2 class="section-title">The Foundation</h2>
     </div>
     <div class="section-body">
@@ -206,11 +160,11 @@ const jsonLd = [
         <article class="foundation-card">
           <h3>Skills for every role</h3>
           <p>A plugin per department: sales, marketing, finance, legal, engineering, data, customer support, product, HR, ops, design. Install only what your team uses. Each plugin's skills auto-trigger when the work matches.</p>
-          <span class="foundation-card-status">50 plugins</span>
+          <span class="foundation-card-status">A plugin per role</span>
         </article>
         <article class="foundation-card">
           <h3>Connected to your stack</h3>
-          <p>Plugins talk to Slack, HubSpot, Snowflake, Notion, Linear, and the rest through MCP. Claude reads your actual data and writes back to your actual tools, not invented examples.</p>
+          <p>Plugins talk to Slack, HubSpot, Snowflake, Notion, Linear, and the rest through MCP. Claude reads your actual data and writes back to your actual tools.</p>
           <span class="foundation-card-status">Your tools</span>
         </article>
         <article class="foundation-card">
@@ -233,16 +187,15 @@ const jsonLd = [
        ============================================ -->
   <section class="section language" id="language">
     <div class="section-head" data-reveal>
-      <span class="section-number">02</span>
       <h2 class="section-title">The Catalog</h2>
     </div>
     <div class="section-body">
       <p class="section-lede">
-        Fifty plugins. Each one is scoped to a single role; install only what your team uses. The <code>/pace</code> router on top is for your team's own commands.
+        Each plugin is scoped to a single role; install only what your team uses. The <code>/pace</code> router on top is for your team's own commands.
       </p>
 
       <div class="catalog-grid">
-        <a class="catalog-card catalog-card-router" href="/docs#router">
+        <a class="catalog-card catalog-card-router" href="/docs/#router">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/pace</span>
             <span class="catalog-card-tag">Router</span>
@@ -252,160 +205,144 @@ const jsonLd = [
           <span class="catalog-card-author">Custom</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/sales">
+        <a class="catalog-card" href="/plugins/sales/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/sales:*</span>
-            <span class="catalog-card-tag">9 workflows</span>
           </div>
           <h3>Sales</h3>
           <p>Prospect, prep calls, manage pipeline, draft outreach, build battlecards.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/marketing">
+        <a class="catalog-card" href="/plugins/marketing/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/marketing:*</span>
-            <span class="catalog-card-tag">8 workflows</span>
           </div>
           <h3>Marketing</h3>
           <p>Draft content, plan campaigns, enforce brand voice, brief on competitors, report performance.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/engineering">
+        <a class="catalog-card" href="/plugins/engineering/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/engineering:*</span>
-            <span class="catalog-card-tag">10 workflows</span>
           </div>
           <h3>Engineering</h3>
           <p>Standups, code review, architecture decisions, incident response, tech docs.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/data">
+        <a class="catalog-card" href="/plugins/data/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/data:*</span>
-            <span class="catalog-card-tag">10 workflows</span>
           </div>
           <h3>Data</h3>
           <p>Write SQL, visualize, validate analyses, ship dashboards. Snowflake, Databricks, BigQuery.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/finance">
+        <a class="catalog-card" href="/plugins/finance/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/finance:*</span>
-            <span class="catalog-card-tag">8 workflows</span>
           </div>
           <h3>Finance</h3>
           <p>Journal entries, reconciliation, statements, variance analysis, close support.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/legal">
+        <a class="catalog-card" href="/plugins/legal/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/legal:*</span>
-            <span class="catalog-card-tag">9 workflows</span>
           </div>
           <h3>Legal</h3>
           <p>Contract review, NDA triage, compliance, risk assessment, templated responses.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/product-management">
+        <a class="catalog-card" href="/plugins/product-management/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/product-management:*</span>
-            <span class="catalog-card-tag">8 workflows</span>
           </div>
           <h3>Product Management</h3>
           <p>Specs, roadmaps, user research synthesis, stakeholder updates, competitive landscape.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/customer-support">
+        <a class="catalog-card" href="/plugins/customer-support/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/customer-support:*</span>
-            <span class="catalog-card-tag">5 workflows</span>
           </div>
           <h3>Customer Support</h3>
           <p>Triage, draft responses, escalate, research context, build the knowledge base.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/operations">
+        <a class="catalog-card" href="/plugins/operations/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/operations:*</span>
-            <span class="catalog-card-tag">9 workflows</span>
           </div>
           <h3>Operations</h3>
           <p>Vendor management, process docs, change management, capacity planning, compliance.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/human-resources">
+        <a class="catalog-card" href="/plugins/human-resources/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/human-resources:*</span>
-            <span class="catalog-card-tag">9 workflows</span>
           </div>
           <h3>Human Resources</h3>
           <p>Recruiting, onboarding, performance reviews, comp analysis, policy guidance.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/productivity">
+        <a class="catalog-card" href="/plugins/productivity/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/productivity:*</span>
-            <span class="catalog-card-tag">4 workflows</span>
           </div>
           <h3>Productivity</h3>
           <p>Manage tasks, plan the day, build memory of recurring work. Slack, Notion, Linear, Asana.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/enterprise-search">
+        <a class="catalog-card" href="/plugins/enterprise-search/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/enterprise-search:*</span>
-            <span class="catalog-card-tag">5 workflows</span>
           </div>
           <h3>Enterprise Search</h3>
           <p>One query across email, chat, docs, wikis. Cuts the tool-switching tax.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/design">
+        <a class="catalog-card" href="/plugins/design/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/design:*</span>
-            <span class="catalog-card-tag">7 workflows</span>
           </div>
           <h3>Design (UX)</h3>
           <p>Critique, design system management, UX writing, a11y audits, research synthesis, dev handoff.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins/small-business">
+        <a class="catalog-card" href="/plugins/small-business/">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">/small-business:*</span>
-            <span class="catalog-card-tag">31 workflows</span>
           </div>
           <h3>Small Business</h3>
           <p>Payroll planning, month-end close, weekly briefs, growth campaigns. Owner-operator workflows.</p>
           <span class="catalog-card-author">Anthropic</span>
         </a>
 
-        <a class="catalog-card" href="/plugins#partner-built">
+        <a class="catalog-card" href="/plugins/#partner-built">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">+ partners</span>
-            <span class="catalog-card-tag">5 plugins</span>
           </div>
           <h3>Partner-built</h3>
           <p>Apollo.io, Common Room, Slack, Zoom, brand-voice. Each authored by its vendor.</p>
           <span class="catalog-card-author">Vendors</span>
         </a>
 
-        <a class="catalog-card" href="/plugins#external">
+        <a class="catalog-card" href="/plugins/#external">
           <div class="catalog-card-meta">
             <span class="catalog-card-prefix">+ external</span>
-            <span class="catalog-card-tag">27 plugins</span>
           </div>
           <h3>External marketplace</h3>
           <p>Vanta, Miro, PlanetScale, Figma, Adobe, Box, S&amp;P Global, and more. Referenced by git URL.</p>
@@ -414,7 +351,7 @@ const jsonLd = [
       </div>
 
       <div class="catalog-footnote">
-        <a href="/plugins" class="text-link">Browse the full plugin catalog &rarr;</a>
+        <a href="/plugins/" class="text-link">Browse the full plugin catalog &rarr;</a>
         <p class="catalog-credit">Plugins are authored by their listed owners; Pace curates and bundles them. <a href="https://github.com/GoldenBerry-SO/Pace/blob/main/NOTICE.md">Full attribution &rarr;</a></p>
       </div>
     </div>
@@ -425,40 +362,39 @@ const jsonLd = [
        ============================================ -->
   <section class="section case" id="case">
     <div class="section-head" data-reveal>
-      <span class="section-number">03</span>
       <h2 class="section-title">The Case</h2>
     </div>
     <div class="section-body">
       <p class="section-lede">
-        Without shared vocabulary, every team teaches their AI the same things in different words, and gets back outputs that drift from how the company actually works. Pace is the fix: codify the way once, use it everywhere.
+        When every team teaches its AI the same things in different words, the output drifts from how the company works. Pace is the fix: codify the way once, use it everywhere.
       </p>
 
-      <ol class="case-list">
+      <ul class="case-list" role="list">
         <li class="case-item">
           <h3 class="case-title">One vocabulary, many functions</h3>
           <p>Engineering, product, ops, and marketing share commands instead of inventing private dialects. The agent stops guessing what each team means.</p>
         </li>
         <li class="case-item">
-          <h3 class="case-title">Same shape across harnesses</h3>
-          <p>Cursor, Claude Code, Gemini CLI, Codex CLI, and 8 more: Pace installs the same skill into each. One process, one set of reviews, one company.</p>
+          <h3 class="case-title">Same plugins in the terminal and on the desktop</h3>
+          <p>Claude Code and Cowork install from one marketplace, and the engineering skills also come as a kit for GitHub Copilot. One process, one set of reviews, one company.</p>
         </li>
         <li class="case-item">
           <h3 class="case-title">Defers to specialists</h3>
-          <p>For frontend code design (typography, color, layout, motion, accessibility, dev handoff in code), Pace defers to <a href="https://impeccable.style">impeccable</a>: a deep <code>/impeccable</code> router with sub-commands across the design lifecycle, plus an anti-pattern detector that catches AI-generated design slop. Apache 2.0, multi-harness, ships alongside Pace. <a href="/cookbook#design">See how they pair &rarr;</a></p>
+          <p>For frontend code design (typography, color, layout, motion, accessibility, dev handoff in code), Pace defers to <a href="https://impeccable.style">impeccable</a>: a deep <code>/impeccable</code> router with sub-commands across the design lifecycle, plus an anti-pattern detector that catches AI-generated design slop. Apache 2.0, multi-harness, ships alongside Pace. <a href="/cookbook/#design">See how they pair &rarr;</a></p>
         </li>
         <li class="case-item">
-          <h3 class="case-title">Codified, not memorized</h3>
+          <h3 class="case-title">Codified once</h3>
           <p>Your way of working stops living in tribal knowledge and starts living in <code>skill/reference/</code>. New hires and new agents pick it up the same way.</p>
         </li>
         <li class="case-item">
-          <h3 class="case-title">Ships code and artifacts, not advice</h3>
-          <p>Each command produces an actual output: a PR review, a spec doc, a runbook entry. No vague suggestions.</p>
+          <h3 class="case-title">Ships code and artifacts</h3>
+          <p>Each command produces an actual output: a PR review, a spec doc, a runbook entry.</p>
         </li>
         <li class="case-item">
           <h3 class="case-title">Open and forkable</h3>
           <p>Apache 2.0. Fork it for your company, contribute commands back.</p>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -467,14 +403,13 @@ const jsonLd = [
        ============================================ -->
   <section class="section downloads" id="downloads">
     <div class="section-head" data-reveal>
-      <span class="section-number">04</span>
       <h2 class="section-title">Get Started</h2>
     </div>
     <div class="section-body">
       <div class="install-primary">
         <h3 class="install-step"><span class="step-num">1</span>Register the marketplace</h3>
         <p class="install-desc">
-          One command registers all 50 plugins with Claude. You only do this once per project.
+          One command registers the whole catalog with Claude. You only do this once per project.
         </p>
 
         <div class="terminal">
@@ -508,7 +443,7 @@ const jsonLd = [
         </div>
 
         <p class="install-note">
-          Browse the full catalog at <a href="/plugins">/plugins</a>. For frontend code design, install <a href="https://impeccable.style"><strong>impeccable</strong></a> alongside.
+          Browse the full catalog at <a href="/plugins/">/plugins</a>. For frontend code design, install <a href="https://impeccable.style"><strong>impeccable</strong></a> alongside.
         </p>
 
         <details class="install-alt">
@@ -572,130 +507,21 @@ const jsonLd = [
        ============================================ -->
   <section class="section faq" id="faq">
     <div class="section-head" data-reveal>
-      <span class="section-number">06</span>
-      <h2 class="section-title">Frequently Asked Questions</h2>
+      <h2 class="section-title">Questions</h2>
     </div>
     <div class="section-body">
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>What is Pace?</summary>
-          <div class="faq-answer">
-            <p>Pace is a curated marketplace of AI skills for AI coding agents like Claude Code. Install the plugins your team actually uses (sales, marketing, finance, engineering, data, and more) and Claude turns into a specialist for each role, connected to the tools your team already uses.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How is this different from just using Claude on its own?</summary>
-          <div class="faq-answer">
-            <p>Out of the box, Claude is a strong generalist. Pace makes it a strong specialist: each plugin loads the domain knowledge for a role (how a sales call gets prepped, how a marketing campaign gets planned, how a SQL query gets validated) and connects to the tools that role actually uses (HubSpot, Canva, Snowflake).</p>
-            <p>The result is the difference between "Claude can help with sales" and "Claude prepped my Acme call by pulling the HubSpot history and recent Slack mentions while I was on my morning coffee."</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Which plugins should I install?</summary>
-          <div class="faq-answer">
-            <p>Install the one or two that match your role:</p>
-            <ul>
-              <li><strong>Salespeople:</strong> <code>sales</code> + <code>productivity</code></li>
-              <li><strong>Marketers:</strong> <code>marketing</code> + <code>brand-voice</code></li>
-              <li><strong>Engineers:</strong> <code>engineering</code> + <code>data</code></li>
-              <li><strong>PMs:</strong> <code>product-management</code> + <code>data</code></li>
-              <li><strong>Anyone:</strong> <code>productivity</code> + <code>enterprise-search</code> work cross-role</li>
-            </ul>
-            <p>See <a href="/docs/teams" class="text-link">/docs/teams</a> for the per-role guide with workflows and tips.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I install it?</summary>
-          <div class="faq-answer">
-            <p>From inside your Claude Code project:</p>
-            <pre><code>claude plugin marketplace add GoldenBerry-SO/Pace
-claude plugin install sales@pace</code></pre>
-            <p>Plugins install independently. Pick what you need; skip what you don't.</p>
-            <p>Want it done for you? <a href="mailto:hello@goldenberry.so" class="text-link">We handle end-to-end setup</a> for companies: install, connector authorization across your stack, role-specific configuration, and team enablement.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How long does setup take?</summary>
-          <div class="faq-answer">
-            <p>Solo: 10 minutes to install plugins, then 5-15 minutes per connector for OAuth (HubSpot, Slack, Snowflake, etc.). Most teams are productive the same day.</p>
-            <p>For a whole company: planning + authorization + connector mapping + training is closer to a week if you do it yourself. <a href="mailto:hello@goldenberry.so" class="text-link">We roll this out as a service</a> in 2-4 days, including command authoring tuned to your team's workflows and a training session.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Do I have to connect my tools?</summary>
-          <div class="faq-answer">
-            <p>No, but you should. Every plugin works standalone: it falls back to web search and whatever context you paste in. With connectors, Claude reads your real data directly: HubSpot accounts, Snowflake tables, Notion docs, Slack threads.</p>
-            <p>Authorization happens on first use, per tool, via OAuth in your browser. You don't manage API keys. See <a href="/docs/connectors" class="text-link">how connectors work</a> for the full flow.</p>
-            <p>If your stack spans 10+ tools across the company, the authorization sprawl gets old fast. <a href="mailto:hello@goldenberry.so" class="text-link">We handle connector setup</a> as part of rolling Pace out across a team.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Is my data safe?</summary>
-          <div class="faq-answer">
-            <p>Pace doesn't see or store your data. Plugins talk to your tools through MCP, which means the connection runs between Claude Code on your machine and the vendor (Slack, HubSpot, etc.). Nothing flows through pace.tools or any Pace infrastructure.</p>
-            <p>You authorize each connector individually via OAuth. You can revoke access at any time from the vendor's account settings.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I update?</summary>
-          <div class="faq-answer">
-            <p>From any installed project:</p>
-            <pre><code>claude plugin update --all</code></pre>
-            <p>That pulls the latest version of each installed plugin. New plugins added to the marketplace become visible automatically; install the ones you want.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Can we customize plugins for our company's specific workflows?</summary>
-          <div class="faq-answer">
-            <p>Yes. Two paths, depending on scope:</p>
-            <ul>
-              <li><strong>Light:</strong> swap a connector for one that matches your stack (e.g. Salesforce instead of HubSpot). Skills resolve to whatever you authorize.</li>
-              <li><strong>Deep:</strong> fork the Pace repo for your company, edit the plugins, rename the router from <code>/pace</code> to <code>/yourco</code>, and write commands specific to your team's process.</li>
-            </ul>
-            <p>Most companies don't write their own commands from scratch. <a href="mailto:hello@goldenberry.so" class="text-link">We do this as a service</a>: interview your team, codify how you actually work into <code>/yourco</code> commands, and hand back a fork that fits your operation. Train + enable, then maintain as your playbook evolves.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Can someone do this for us?</summary>
-          <div class="faq-answer">
-            <p>Yes. We offer <a href="mailto:hello@goldenberry.so" class="text-link">end-to-end adoption</a> for companies that want Pace working across their team without spending engineering time on rollout. A typical engagement covers:</p>
-            <ul>
-              <li>Install + connector authorization across your stack (HubSpot, Slack, Snowflake, Notion, your ATS, your CRM, whatever else)</li>
-              <li>Per-role configuration: which plugins each team installs, which workflows fire automatically, which routines fit your calendar</li>
-              <li>Command authoring: <code>/yourco</code> router commands tuned to how your team actually ships, sells, closes, hires</li>
-              <li>Team training: a session per role plus a written playbook</li>
-              <li>Ongoing support: monthly check-in, new commands as your playbook evolves, fixes when something breaks</li>
-            </ul>
-            <p><a href="mailto:hello@goldenberry.so?subject=Pace%20adoption" class="text-link">Email hello@goldenberry.so</a> for a scoping conversation.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>What does it cost?</summary>
-          <div class="faq-answer">
-            <p>Pace itself is free and open source (Apache 2.0). The plugins are free too. Some connectors require paid accounts on the vendor side (Snowflake, HubSpot, etc.), but Pace never charges and never paywalls plugins.</p>
-            <p>If you want <a href="mailto:hello@goldenberry.so" class="text-link">us to roll Pace out for you</a> (install, authorize, configure, author custom commands, train your team), that's a paid engagement, scoped to your team size and stack. Reach out for pricing.</p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>What about design?</summary>
-          <div class="faq-answer">
-            <p>For frontend code design (CSS, typography, color tokens, layout, motion, accessibility, UX writing, design systems, dev handoff <em>in code</em>), Pace defers to <a href="https://impeccable.style">impeccable</a>. Impeccable is a separate Apache 2.0 skill kit with one <code>/impeccable</code> router and a deep set of design sub-commands; it runs in every harness Pace runs in (Claude Code, Cursor, Gemini, Codex, and 8 more).</p>
-            <p>Pace's catalog also includes the <code>design</code> plugin, which covers the policy layer: UX research synthesis, design-system management at the spec level, accessibility audits as workflows, and dev handoff at the brief level. Use both: Pace's <code>/design</code> sets the rules; impeccable enforces them in the codebase.</p>
-            <p>Install impeccable alongside Pace; the Pace CLI offers it during setup, and there's a full Design section in our <a href="/cookbook#design">cookbook</a>.</p>
-          </div>
-        </details>
+        {homeQuestions.map((entry) => (
+          <details class="faq-item">
+            <summary>{entry.question}</summary>
+            <div class="faq-answer">
+              <p>{entry.answer}</p>
+              {entry.more && <p><a href={entry.more.href} class="text-link">{entry.more.label} &rarr;</a></p>}
+            </div>
+          </details>
+        ))}
       </div>
+      <p class="faq-more"><a href="/faq/" class="text-link">All questions</a></p>
     </div>
   </section>
 
@@ -710,7 +536,7 @@ claude plugin install sales@pace</code></pre>
           <g fill="currentColor"><path d="M843.185.544c-9.7 3.2-12.9 8.1-13 19.5 0 9.4 1.5 17.5 6.2 33.9 10.7 37.1 25.9 64.6 51.8 93.7 4.1 4.6 22.9 23.8 41.6 42.5 35 34.9 41 41.9 46.4 54.5 3.6 8.6 3.9 18.7.6 28-4.8 14-14.1 24.6-26.1 29.8-5.3 2.3-7.3 2.6-17 2.6-18.4 0-32.9-4.9-71-24.1-77.6-39-113.4-51.6-169.3-59.5l-15.7-2.3-273.5-.3c-253.6-.3-274-.2-279.8 1.4-8.1 2.1-14.7 7.3-18.7 14.5-2.6 4.8-3 6.3-3 13.9 0 7.5.4 9 2.8 13.2 3.1 5.2 8.8 10.7 13.9 13.5 3.1 1.7 11.6 1.8 168.8 2.3 147.1.4 165.5.7 165.8 2 .1.9-3.8 5.3-9.2 10.3-10.5 9.7-23.1 24.8-31.3 37.5-3.3 5.1-6.3 8.6-7.9 9.2-1.6.7-71.6 1-192.2 1-215.2 0-195.1-.9-204.7 8.5-14.3 13.9-10.4 37.4 7.7 46.4l6.1 3.1h180.1c99.1 0 181.1.3 182.3.6s2.4 1.3 2.7 2.1-.1 8.4-.9 17-1.5 20.5-1.5 26.4c0 8.4-.3 11.1-1.6 12.3-1.4 1.4-15.2 1.6-137.4 1.6-134.2 0-136 0-141.4 2-11.6 4.4-18.8 14.4-18.9 26.5-.1 12.5 4.6 20.7 15.3 26.5l6.5 3.5 143.4.3c127.2.2 143.7.4 145.2 1.8.9.8 2.5 3.6 3.4 6.2 4.3 11.3 14.1 28.5 23.7 41.2 2.7 3.6 4.7 7.2 4.6 8-.3 1.3-9.9 1.6-77.3 2l-77 .5-5.1 2.7c-21.8 11.5-21.5 42.1.5 53l4.6 2.3 121 .5 121 .5 8.5 3.3c13.6 5.4 31.1 10 59 15.7 30.9 6.2 42.2 8.9 55.9 13.5 30.4 10.2 48.5 24.1 64 49.3 2.4 4 8.2 15.1 12.8 24.7s8.9 18.5 9.6 19.8c.6 1.3 4.4 5.4 8.4 9.2 14.4 13.7 21.7 13.5 80.9-2.1 75.9-20 86.1-21.8 124.7-22.6 28.9-.6 41.3.1 66.2 3.7 26.9 3.9 45.2 7.1 65.5 11.5 11.7 2.6 26.2 2.2 34.8-.8 10.1-3.5 15.7-7.1 23.2-14.6 9.5-9.6 11.7-16.7 8.3-26.7-4.3-13-16.7-24.7-36.4-34.6-14-7-32.1-10.7-51.9-10.8-16.1 0-73.6 2.8-101.5 5-48.1 3.8-84.6 8.7-132.7 18-11.7 2.3-14.5 2-18-1.7-4.4-4.6-3.6-25.9 2.7-79.3 3.8-32 4.3-55.3 1.6-76.1-6.7-51.9-25-89.4-59.9-123.1-14.5-13.9-26.2-22.4-42-30.5-19.2-9.7-18.9-9.5-16.4-10.4 3.3-1.2 23.1 2.3 35.2 6.3 33.7 10.9 64.2 33.8 83.8 62.8 7.8 11.6 17.6 30.2 23.3 44 15.6 38.3 21.8 72.5 20.5 113.5-.4 11.5-.9 23.1-1.2 25.7-.5 3.9-.3 4.9 1.1 5.4 2.6 1.1 47.2-21.6 70.8-35.9 31.2-19 43.7-28.5 63.8-48.6 15.4-15.4 21.2-22.9 36.4-46.2 35.5-54.3 50.2-61.7 129.5-64.9 54.1-2.2 73.2-7 88.1-21.9 9.1-9.1 13.4-18.7 15.4-34.1.7-5.9-1.7-19.7-5.5-30.7-16.3-46.8-18.1-51.4-25.3-63.8-13.1-22.6-38.4-45.1-77.2-68.2-10-6-12.3-7.3-39.5-21.8-34.7-18.6-40.7-21.9-55.5-31.4-11.6-7.4-27.2-20.1-36.5-29.7-10.9-11.3-18.2-21.5-37.4-51.8-27.5-43.4-45.9-61.3-75.5-73.4-13.8-5.6-26-8.3-39.6-8.7-6.6-.3-13.1-.1-14.5.4"/><path d="M762.585 85.644c-14.6 5.2-25.1 16.1-27.3 28.6-1.9 10.3 1.9 24.7 10 38.6 10.6 18.1 18.8 27.4 32.9 36.7 10.3 6.9 33.9 18.7 49 24.6 23 9 72.8 24.1 102 31 3 .7 9.1 2.2 13.5 3.4 9.6 2.5 10.4 2.5 11.1.6 1.2-2.9-16.3-24.3-33.4-41-9-8.8-24.1-24.6-33.5-35-60.5-67.2-74.7-80.1-96.6-87.6-7.2-2.5-20.6-2.5-27.7.1m-108.9 637c-2.7 2.2-8.4 6-12.6 8.5-21.2 12.3-29.8 13.5-55.4 8-22.4-4.9-34.2-5.7-47.7-3.1-10 1.9-15.9 4.7-21.7 10.1-8.4 7.8-12 20.3-10.1 35 1.9 15.2 8.6 24.4 20.7 28.5 6.3 2 9.1 2.3 36.8 2.7 31.7.6 46.2-.3 63-3.7 21.6-4.5 41.9-14.6 60.4-30 9.1-7.5 9.1-7.5 3.3-18.4-9.9-18.8-26.4-41.6-30-41.6-1 0-3.9 1.8-6.7 4"/></g>
         </svg>
       </div>
-      <h2 class="closing-cta-title">Bring Pace to your company.</h2>
+      <h2 class="closing-cta-title">Bring Pace to your company</h2>
       <p class="closing-cta-lede">
         We help companies adopt Pace end-to-end: install + connector setup, command authoring tuned to your team's workflows, training, and ongoing enablement as your playbook grows.
       </p>
@@ -719,7 +545,7 @@ claude plugin install sales@pace</code></pre>
         <a href="https://goldenberry.so" class="cta cta-secondary" target="_blank" rel="noopener">About us</a>
       </div>
       <p class="closing-cta-note">
-        Pace itself is Apache 2.0 and open source. <a href="https://github.com/GoldenBerry-SO/Pace" target="_blank" rel="noopener">see it on GitHub</a> if you want to read the code or self-host.
+        Pace itself is Apache 2.0 and open source. <a href="https://github.com/GoldenBerry-SO/Pace" target="_blank" rel="noopener">See it on GitHub</a> if you want to read the code or self-host.
       </p>
     </div>
   </section>
@@ -757,7 +583,8 @@ claude plugin install sales@pace</code></pre>
       radial-gradient(45% 30% at 82% 65%, oklch(78% 0.11 32 / 0.32) 0%, transparent 75%),
       radial-gradient(35% 24% at 18% 60%, oklch(82% 0.07 145 / 0.32) 0%, transparent 78%);
     filter: blur(45px);
-    animation: hero-drift 26s ease-in-out infinite alternate;
+    /* Drifts once and rests where it lands. */
+    animation: hero-drift 26s ease-in-out 1 both;
   }
   @keyframes hero-drift {
     0%   { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.85; }
@@ -765,7 +592,7 @@ claude plugin install sales@pace</code></pre>
     100% { transform: translate3d(-2%, 1%, 0) scale(1.02); opacity: 0.92; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-glow { animation: none; }
+    .hero-glow, .closing-cta-glow { animation: none; }
   }
   .hero-inner {
     position: relative;
@@ -805,6 +632,23 @@ claude plugin install sales@pace</code></pre>
     max-width: 30ch;
     margin: 0 auto;
     letter-spacing: -0.01em;
+  }
+  .hero-facts {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--color-charcoal);
+    max-width: 62ch;
+    margin: 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--color-mist);
+    border-radius: 6px;
+    background: var(--color-paper-elev);
+  }
+  .hero-facts strong {
+    font-weight: 600;
+    color: var(--color-forest);
   }
   .hero-subtitle {
     font-size: clamp(1rem, 1.4vw, 1.0625rem);
@@ -907,6 +751,22 @@ claude plugin install sales@pace</code></pre>
   .hero-proof-list li:hover {
     color: var(--color-charcoal);
   }
+  .hero-proof-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .hero-proof-link:hover {
+    border-color: var(--color-ash);
+  }
+  /* The changelog block is a release record and stays as written; its section number goes with the others. */
+  .changelog .section-number {
+    display: none;
+  }
+  .faq-more {
+    margin-top: var(--spacing-md);
+  }
 
   /* ============================================
      INSTALL PATHS, two-up cards below the hero
@@ -923,6 +783,8 @@ claude plugin install sales@pace</code></pre>
     gap: var(--spacing-md);
   }
   .install-card {
+    /* A grid item may shrink below its terminal's longest line, which scrolls inside the card. */
+    min-width: 0;
     background: var(--color-paper-elev);
     border: 1px solid var(--color-mist);
     border-radius: 12px;
@@ -1564,28 +1426,15 @@ claude plugin install sales@pace</code></pre>
     list-style: none;
     padding: 0;
     margin: 0;
-    counter-reset: case;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
   }
   .case-item {
-    counter-increment: case;
     padding: var(--spacing-md);
     border-left: 2px solid var(--color-mist);
     padding-left: var(--spacing-md);
     position: relative;
-  }
-  .case-item::before {
-    content: counter(case, decimal-leading-zero);
-    position: absolute;
-    left: -1px;
-    top: 0;
-    transform: translateX(-100%) translateX(-12px);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--color-ash);
-    letter-spacing: 0.04em;
   }
   .case-title {
     font-family: var(--font-display);
@@ -1915,7 +1764,7 @@ claude plugin install sales@pace</code></pre>
       radial-gradient(45% 35% at 75% 50%, oklch(48% 0.10 32 / 0.45) 0%, transparent 75%),
       radial-gradient(40% 30% at 22% 55%, oklch(40% 0.08 145 / 0.5) 0%, transparent 78%);
     filter: blur(60px);
-    animation: hero-drift 28s ease-in-out infinite alternate;
+    animation: hero-drift 28s ease-in-out 1 both;
   }
   .closing-cta-inner {
     position: relative;
@@ -2049,6 +1898,21 @@ claude plugin install sales@pace</code></pre>
     }
     .closing-cta-inner {
       padding: var(--spacing-lg) 0;
+    }
+    /* Phones: the catalog reads as a list of names, each a link to its plugin page, where the detail is. */
+    .catalog-grid {
+      gap: 10px;
+    }
+    .catalog-card {
+      padding: 14px var(--spacing-sm);
+      gap: 4px;
+    }
+    .catalog-card:not(.catalog-card-router) p,
+    .catalog-card:not(.catalog-card-router) .catalog-card-author {
+      display: none;
+    }
+    .hero-proof {
+      margin-top: var(--spacing-xl);
     }
   }
 </style>

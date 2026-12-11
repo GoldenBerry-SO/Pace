@@ -2,14 +2,11 @@
 import SubPage from '../../layouts/SubPage.astro';
 import { DOCS_SIDEBAR } from '../../lib/sidebar-data';
 
-const currentPath = '/docs/install';
+const currentPath = '/docs/install/';
 ---
 
 <SubPage
-  title="Install · Pace"
-  description="Install Pace plugins in Claude Code (terminal), the Cowork desktop app, or via the npx pace CLI. Step-by-step setup for engineers and non-technical users, plus connector authorization."
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -52,7 +49,7 @@ const currentPath = '/docs/install';
         <p>Three commands: register the marketplace, install the plugins your team uses, connect tools on first run. Right path if you live in the terminal.</p>
         <span class="installpage-path-cta">Show me &darr;</span>
       </a>
-      <a class="installpage-path installpage-path-copilot" href="/docs/copilot">
+      <a class="installpage-path installpage-path-copilot" href="/docs/copilot/">
         <span class="installpage-path-label">One command</span>
         <h3>GitHub Copilot</h3>
         <p>The engineering skills as slash commands in Copilot chat, the same rules for the coding agent, and a reviewer agent. One command, no Claude Code needed.</p>
@@ -94,7 +91,7 @@ https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace&
 https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace&amp;plugin=marketing
 https://claude.ai/desktop/customize/plugins/new?marketplace=GoldenBerry-SO/Pace&amp;plugin=engineering</code></pre>
       <p>
-        Cowork prompts you to confirm the install. Want a curated set per role? The <a href="/docs/teams">team guides</a> have one-click install buttons for sales, marketing, engineering, finance, and the rest.
+        Cowork prompts you to confirm the install. Want a curated set per role? The <a href="/docs/teams/">team guides</a> have one-click install buttons for sales, marketing, engineering, finance, and the rest.
       </p>
 
       <div class="installpage-callout installpage-callout-warning">
@@ -135,7 +132,7 @@ claude plugin install engineering@pace
 claude plugin install data@pace
 claude plugin install marketing@pace</code></pre>
       <p>
-        Not sure which to install? See <a href="#picking">Picking plugins</a> below, or jump to the <a href="/docs/teams">team guides</a> for role-based recommendations.
+        Not sure which to install? See <a href="#picking">Picking plugins</a> below, or jump to the <a href="/docs/teams/">team guides</a> for role-based recommendations.
       </p>
 
       <h3>3. Connect your tools (on first use)</h3>
@@ -143,7 +140,7 @@ claude plugin install marketing@pace</code></pre>
         Plugins ship with connectors but they're not authorized yet. The first time you run a skill that needs Slack, HubSpot, Notion, or any other MCP server, Claude opens an OAuth flow in your browser. Sign in, approve, and the token is saved for next time.
       </p>
       <p>
-        For the full connector model (OAuth, self-hosted URLs, local stdio servers), see <a href="/docs/connectors">Connectors &amp; MCP</a>.
+        For the full connector model (OAuth, self-hosted URLs, local stdio servers), see <a href="/docs/connectors/">Connectors &amp; MCP</a>.
       </p>
     </section>
 
@@ -156,24 +153,24 @@ claude plugin install marketing@pace</code></pre>
 <span class="installpage-comment"># or, on Windows or with npm</span>
 npx pace-tools copilot</code></pre>
       <p>
-        It adds <code>.github/skills/</code>, a prompt file per skill so each is a slash command in chat, a short block in <code>copilot-instructions.md</code>, and a <code>@reviewer</code> agent. Nothing of yours is overwritten. The full guide is at <a href="/docs/copilot">Pace for GitHub Copilot</a>.
+        It adds <code>.github/skills/</code>, a prompt file per skill so each is a slash command in chat, a short block in <code>copilot-instructions.md</code>, and a <code>@reviewer</code> agent. Nothing of yours is overwritten. The full guide is at <a href="/docs/copilot/">Pace for GitHub Copilot</a>.
       </p>
     </section>
 
     <section class="installpage-section" id="picking">
       <h2>Picking plugins</h2>
       <p>
-        Pace ships 50 plugins. Most teams install three to six. Two ways to pick:
+        Most teams install three to six plugins. Two ways to pick:
       </p>
 
       <h3>By role</h3>
       <p>
-        The <a href="/docs/teams">team guides</a> have starter sets for sales, marketing, engineering, data, product, design, finance, legal, operations, people, customer support, and productivity. Each guide lists the plugins to install and a sample week of commands.
+        The <a href="/docs/teams/">team guides</a> have starter sets for sales, marketing, engineering, data, product, design, finance, legal, operations, people, customer support, and productivity. Each guide lists the plugins to install and a sample week of commands.
       </p>
 
       <h3>By plugin</h3>
       <p>
-        The <a href="/plugins">plugin catalog</a> shows every plugin with its skills, connectors, and intended audience. Browse it like an app store.
+        The <a href="/plugins/">plugin catalog</a> shows every plugin with its skills, connectors, and intended audience. Browse it like an app store.
       </p>
 
       <p class="installpage-aside">

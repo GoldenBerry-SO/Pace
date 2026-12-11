@@ -1,0 +1,92 @@
+---
+// ABOUTME: One page per guide from site/data/guides.ts: the ways that use what the reader already has, each with its
+// ABOUTME: maker's page as the source, then the same job in Pace, its close-up where one exists, and the install.
+import Closing from '../../components/Closing.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import InstallFilm from '../../components/films/InstallFilm.astro';
+import StackFilm from '../../components/films/StackFilm.astro';
+import { company } from '../../data/company';
+import { type Guide, guides } from '../../data/guides';
+import shareImages from '../../data/shareImages.json';
+import { SITE, longDate } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import '../../styles/search.css';
+
+export function getStaticPaths() {
+  return guides.map((entry) => ({ params: { guide: entry.slug }, props: { entry } }));
+}
+interface Props {
+  entry: Guide;
+}
+const { entry } = Astro.props;
+const url = `${SITE}${entry.path}`;
+// Spelled out here: the home page alone carries the Organization entry an "@id" could point at.
+const maker = {
+  '@type': 'Organization',
+  name: company.name,
+  url: company.url,
+  logo: `${SITE}/apple-touch-icon.png`,
+};
+const image = (shareImages as Record<string, { image: string }>)[entry.path]?.image ?? '/og.png';
+const article = {
+  '@type': 'Article',
+  headline: entry.heading,
+  description: entry.description,
+  dateModified: entry.checked,
+  mainEntityOfPage: url,
+  image: `${SITE}${image}`,
+  author: maker,
+  publisher: maker,
+};
+---
+<Base activeNav="guides" ogType="article" jsonLd={article}>
+  <article class="sp-page">
+    <header class="sp-header">
+      <Crumbs href="/guides/" label="Guides" />
+      <h1>{entry.heading}</h1>
+      <p class="sp-lede">{entry.lead}</p>
+    </header>
+
+    <section class="sp-section" id="already">
+      <h2>With what you already have</h2>
+      {entry.already.map((way) => (
+        <div class="sp-way">
+          <h3>{way.title}</h3>
+          {way.steps.length > 1 ? (
+            <ol>{way.steps.map((step) => <li>{step}</li>)}</ol>
+          ) : (
+            <p>{way.steps[0]}</p>
+          )}
+          {way.code && <code class="sp-code">{way.code}</code>}
+          <a class="sp-source" data-source href={way.source.href} rel="noopener">Source: {way.source.label}</a>
+        </div>
+      ))}
+    </section>
+
+    <section class="sp-section" id="ours">
+      <h2>With Pace</h2>
+      <p>{entry.ours.intro}</p>
+      {entry.ours.film && (
+        <div class="sp-film">
+          {entry.ours.film === 'install' && <InstallFilm />}
+          {entry.ours.film === 'stack' && <StackFilm />}
+        </div>
+      )}
+      <ol class="sp-steps">
+        {entry.ours.steps.map((step) => (
+          <li>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+              {step.code && <code class="sp-code">{step.code}</code>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="sp-more" href={entry.ours.page.href}>{entry.ours.page.label} &rarr;</a>
+    </section>
+
+    <p class="sp-note">Steps for other makers' tools follow their own pages, read on <time data-checked datetime={entry.checked}>{longDate(entry.checked)}</time>.</p>
+    <Closing />
+  </article>
+</Base>

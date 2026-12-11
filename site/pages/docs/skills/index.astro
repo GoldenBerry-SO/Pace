@@ -9,7 +9,7 @@ import {
   SKILL_CATEGORY_BLURBS,
 } from '../../../lib/skill-pages';
 
-const currentPath = '/docs/skills';
+const currentPath = '/docs/skills/';
 const repoRoot = process.cwd();
 const grouped = getSkillsByCategory(repoRoot);
 const all = getAllSkillPages(repoRoot);
@@ -17,10 +17,7 @@ const total = all.length;
 ---
 
 <SubPage
-  title="Skill catalog · Pace"
-  description="Full reference for every skill in Pace's engineering plugin: spec, implement, review, TDD, diagnose, careful-review, ship-pr, and 27 more. What each does, when to reach for it, how they pair."
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -46,7 +43,7 @@ const total = all.length;
       <span class="skillindex-eyebrow">Reference</span>
       <h1>Engineering skill catalog</h1>
       <p class="skillindex-lede">
-        Every skill in the <a href="/plugins/engineering">engineering</a> plugin, grouped by what it's for. Each row links to a dedicated page with the full instructions, trigger phrases, and skills it pairs with. <strong>{total} skills total.</strong>
+        Every skill in the <a href="/plugins/engineering/">engineering</a> plugin, grouped by what it's for. Each row links to a dedicated page with the full instructions, trigger phrases, and skills it pairs with. <strong>{total} skills total.</strong>
       </p>
     </header>
 
@@ -71,7 +68,7 @@ const total = all.length;
           <ul class="skillindex-list">
             {grouped[cat].map((s) => (
               <li class="skillindex-item">
-                <a href={`/docs/skills/${s.slug}`} class="skillindex-item-link">
+                <a href={`/docs/skills/${s.slug}/`} class="skillindex-item-link">
                   <div class="skillindex-item-name">
                     <code>/{s.plugin}:{s.slug}</code>
                   </div>

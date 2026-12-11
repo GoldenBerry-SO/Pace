@@ -49,6 +49,8 @@ function parseFrontmatter(content: string): { fm: Record<string, string>; body: 
   if (!match) return { fm: {}, body: content };
   const fm: Record<string, string> = {};
   for (const line of match[1].split('\n')) {
+    // Top-level keys only: an indented line belongs to a nested entry (an argument's own description).
+    if (/^\s/.test(line)) continue;
     const colonIdx = line.indexOf(':');
     if (colonIdx === -1) continue;
     const key = line.slice(0, colonIdx).trim();

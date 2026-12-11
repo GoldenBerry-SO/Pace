@@ -3,14 +3,11 @@ import SubPage from '../../../layouts/SubPage.astro';
 import { TEAM_GUIDES } from '../../../lib/team-guides';
 import { DOCS_SIDEBAR } from '../../../lib/sidebar-data';
 
-const currentPath = '/docs/teams';
+const currentPath = '/docs/teams/';
 ---
 
 <SubPage
-  title="Teams · Pace"
-  description="Pace team guides for sales, marketing, engineering, data, product, design, finance, legal, operations, people, customer support, productivity. Which plugins to install, sample workflows, connector picks, and tips per role."
   activeNav="docs"
-  canonicalPath={currentPath}
   sidebarLabel="Docs"
 >
   <Fragment slot="sidebar">
@@ -39,13 +36,13 @@ const currentPath = '/docs/teams';
         Curated guides per role. Each one lists which plugins to install, common workflows with example prompts, tips from teams who have already shipped a quarter or two on the stack, and the connectors that turn the plugin from useful to essential.
       </p>
       <p class="teams-index-note">
-        Most people install the cross-cutting pair from the <a href="/docs/teams/productivity">productivity guide</a> (<code>productivity</code> + <code>enterprise-search</code>) plus the one or two role guides that match the work.
+        Most people install the cross-cutting pair from the <a href="/docs/teams/productivity/">productivity guide</a> (<code>productivity</code> + <code>enterprise-search</code>) plus the one or two role guides that match the work.
       </p>
     </header>
 
     <section class="teams-grid">
       {TEAM_GUIDES.map((t) => (
-        <a href={`/docs/teams/${t.slug}`} class="teams-card">
+        <a href={`/docs/teams/${t.slug}/`} class="teams-card">
           <div class="teams-card-head">
             <h2>{t.name}</h2>
             <span class="teams-card-arrow">→</span>

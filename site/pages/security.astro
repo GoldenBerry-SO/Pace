@@ -2,11 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base
-  title="Security · Pace"
-  description="Pace's security posture: data flow, token handling, OAuth scopes, sub-processors, vulnerability disclosure. Built for enterprise review."
-  canonicalPath="/security"
->
+<Base>
   <article class="security-page">
     <header class="security-header">
       <span class="security-eyebrow">Legal &middot; Security</span>
@@ -35,7 +31,7 @@ import Base from '../layouts/Base.astro';
 │   static)               │
 └─────────────────────────┘</code></pre>
       <p>
-        Pace's servers see read-only catalog requests from your machine. They do not see : and cannot see : the contents of your Slack messages, HubSpot deals, Snowflake queries, or any other authorized vendor data.
+        Pace's servers see read-only catalog requests from your machine. They do not see, and cannot see, the contents of your Slack messages, HubSpot deals, Snowflake queries, or any other authorized vendor data.
       </p>
     </section>
 
@@ -97,7 +93,7 @@ import Base from '../layouts/Base.astro';
     <section class="security-section">
       <h2>What Pace can and can't see</h2>
       <p>
-        <strong>Pace can see:</strong> public HTTPS requests to pace.tools (Cloudflare access logs : standard IP, user-agent, path), GitHub stars / forks / issues (public).
+        <strong>Pace can see:</strong> public HTTPS requests to pace.tools (Cloudflare access logs: standard IP, user-agent, path), GitHub stars / forks / issues (public).
       </p>
       <p>
         <strong>Pace cannot see:</strong> your authorized vendor data, your tokens, your plugin executions, your Claude conversations, your Cowork sessions, your skill outputs.
@@ -138,7 +134,7 @@ import Base from '../layouts/Base.astro';
         Pace is open source; once a fix lands and a release ships, we credit the reporter (with their permission) in the release notes. We do not run a bug bounty; volunteer reports are appreciated.
       </p>
       <p class="security-aside">
-        For acute issues in Anthropic infrastructure or a specific vendor's MCP server, contact that vendor directly : we can't fix what isn't ours.
+        For acute issues in Anthropic infrastructure or a specific vendor's MCP server, contact that vendor directly, since those systems are theirs to fix.
       </p>
     </section>
 

@@ -185,7 +185,7 @@ fails on any stale count in `README.md`, `NOTICE.md`, `site/pages/index.astro` a
 READMEs, and a narrower one over `skill/`. Both reject em dashes, the double-hyphen substitute for
 one, and a denylist of phrases that read as AI tells. The rules live in `scripts/build.js`.
 
-CI (`.github/workflows/ci.yml`) runs `bun install`, `bun run build:skills` and `bun run build:site`
+CI (`.github/workflows/ci.yml`) runs `bun install`, `bun run build:skills`, `bun run build:site` and the site tests (`bun run test:site`)
 on every push and pull request to `main`, and uploads `build/` as an artifact.
 
 ## Build and preview

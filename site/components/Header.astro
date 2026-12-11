@@ -1,8 +1,17 @@
 ---
+// ABOUTME: The floating site header: the mark, the main sections and the way to install. On phones the sections
+// ABOUTME: fold into a native disclosure, so the menu opens without a script.
 interface Props {
-  activeNav?: 'home' | 'plugins' | 'docs' | 'tutorials' | 'cases' | 'cookbook';
+  activeNav?: 'home' | 'plugins' | 'docs' | 'tutorials' | 'cases' | 'cookbook' | 'guides' | 'compare';
 }
 const { activeNav } = Astro.props;
+const sections = [
+  { id: 'plugins', href: '/plugins/', label: 'Plugins' },
+  { id: 'cookbook', href: '/cookbook/', label: 'Cookbook' },
+  { id: 'docs', href: '/docs/', label: 'Docs' },
+  { id: 'guides', href: '/guides/', label: 'Guides' },
+  { id: 'compare', href: '/compare/', label: 'Compare' },
+];
 ---
 
 <div class="site-header-wrap">
@@ -17,11 +26,23 @@ const { activeNav } = Astro.props;
       <span class="site-header-name">Pace</span>
     </a>
     <nav class="site-header-nav" aria-label="Primary">
-      <a href="/plugins" data-nav="plugins" aria-current={activeNav === 'plugins' ? 'page' : undefined}>Plugins</a>
-      <a href="/cookbook" data-nav="cookbook" aria-current={activeNav === 'cookbook' ? 'page' : undefined}>Cookbook</a>
-      <a href="/docs" data-nav="docs" aria-current={activeNav === 'docs' ? 'page' : undefined}>Docs</a>
-      <a href="https://github.com/GoldenBerry-SO/Pace" target="_blank" rel="noopener">GitHub</a>
-      <a href="/docs/install" class="site-header-cta">Get started</a>
+      {sections.map((section) => (
+        <a href={section.href} data-nav={section.id} class="site-header-section" aria-current={activeNav === section.id ? 'page' : undefined}>{section.label}</a>
+      ))}
+      <a href="https://github.com/GoldenBerry-SO/Pace" class="site-header-section" target="_blank" rel="noopener">GitHub</a>
+      <a href="/docs/install/" class="site-header-cta">Get started</a>
+      <details class="site-header-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </summary>
+        <div class="site-header-menu-panel">
+          {sections.map((section) => (
+            <a href={section.href} aria-current={activeNav === section.id ? 'page' : undefined}>{section.label}</a>
+          ))}
+          <a href="/faq/">Questions</a>
+          <a href="https://github.com/GoldenBerry-SO/Pace" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </details>
     </nav>
   </header>
 </div>
@@ -110,6 +131,54 @@ const { activeNav } = Astro.props;
   :global(body) {
     padding-top: 76px;
   }
+  .site-header-menu {
+    display: none;
+    position: relative;
+  }
+  .site-header-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -6px -4px -6px 0;
+    border-radius: 12px;
+    color: var(--header-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-header-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .site-header-menu-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -10px;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background: var(--color-paper-elev);
+    border: 1px solid var(--header-border);
+    border-radius: 16px;
+    box-shadow: 0 16px 36px -18px rgba(0,0,0,0.45);
+  }
+  .site-header-nav .site-header-menu-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--header-ink);
+  }
+  .site-header-nav .site-header-menu-panel a[aria-current="page"] {
+    background: var(--color-forest-dim);
+  }
+  @media (max-width: 860px) {
+    .site-header-nav a[data-nav="compare"] {
+      display: none;
+    }
+  }
   @media (max-width: 720px) {
     .site-header {
       padding: 8px 10px 8px 14px;
@@ -119,12 +188,11 @@ const { activeNav } = Astro.props;
       gap: 12px;
       font-size: 11px;
     }
-    .site-header-nav a:not(.site-header-cta) {
+    .site-header-nav .site-header-section {
       display: none;
     }
-    .site-header-nav a[aria-current="page"],
-    .site-header-cta {
-      display: inline-flex;
+    .site-header-menu {
+      display: block;
     }
   }
 </style>
