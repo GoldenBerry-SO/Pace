@@ -12,6 +12,9 @@ export default defineConfig({
     format: 'directory',
   },
   outDir: './build',
+  // The pages are written with the whitespace between inline elements meaning a space. Astro 7's default
+  // ('jsx') removes it and runs words together; true keeps the lossless compression the site was built on.
+  compressHTML: true,
   // Nothing is inlined into the HTML: every script stays a file of its own, so the site's
   // Content-Security-Policy (scripts/build.js, generateCFConfig) runs no inline script.
   vite: {
